@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllJournalPosts } from '../../lib/cms';
+import {
+  JOURNAL_CATEGORY_LABELS,
+  UI,
+  formatDate,
+  type Lang,
+} from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const posts = await getAllJournalPosts();
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'id' ? 'Jurnal & Catatan Coffeelab' : 'Journal & Lab Notes'}
+  description={
+    lang === 'id'
+      ? 'Artikel seputar terroir kopi Sulawesi, protokol cupping, riset pasca panen, dan panduan seduh dari tim Makbunga Coffeelab Indonesia.'
+      : 'Stories on Sulawesi coffee terroir, SCA cupping protocols, post-harvest processing, and brew guides from Makbunga Coffeelab Indonesia.'
+  }
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">{t.common.journalEyebrow}</span>
+      <h1>{t.common.journalTitle}</h1>
+      <p class="lead">
+        {
+          lang === 'id'
+            ? 'Dokumentasi perjalanan kami di kebun dataran tinggi Sulawesi, eksperimen pasca panen, dan catatan kalibrasi dari meja cupping.'
+            : 'Field notes from Sulawesi highland farms, post-harvest experiments, and sensory observations from our cupping table.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="journal-grid">
+        {
+          posts.map((post) => (
+            <article class="journal-card reveal">
+              <a href={`${t.routes.journal}/${post.slug}`} class="journal-card__media">
+                <img
+                  src={post.coverImage || '/images/coffee-cupping-lab.jpg'}
+                  alt={lang === 'id' ? post.titleId : post.titleEn}
+                  loading="lazy"
+                />
+              </a>
+              <div class="journal-card__body">
+                <div class="journal-card__meta">
+                  <span>{JOURNAL_CATEGORY_LABELS[post.category]?.[lang] || post.category}</span>
+                  <span>&middot;</span>
+                  <span>{formatDate(post.publishedDate, lang)}</span>
+                  {post.readTime && (
+                    <>
+                      <span>&middot;</span>
+                      <span>{post.readTime}</span>
+                    </>
+                  )}
+                </div>
+                <h2 class="journal-card__title">
+                  <a href={`${t.routes.journal}/${post.slug}`}>
+                    {lang === 'id' ? post.titleId : post.titleEn}
+                  </a>
+                </h2>
+                <p class="journal-card__excerpt">
+                  {lang === 'id' ? post.excerptId : post.excerptEn}
+                </p>
+                <a href={`${t.routes.journal}/${post.slug}`} class="link-arrow">
+                  {t.common.readMore} <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

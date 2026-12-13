@@ -1,0 +1,119 @@
+---
+import BrandMark from './BrandMark.astro';
+import { UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  site: {
+    brandName: string;
+    shortName: string;
+    logo?: string | null;
+    logoDarkBg?: string | null;
+    contactEmail: string;
+    phoneDisplay: string;
+    whatsappNumber: string;
+    addressId: string;
+    addressEn: string;
+    hoursId: string;
+    hoursEn: string;
+    instagramUrl?: string | null;
+    linkedinUrl?: string | null;
+    footerNoteId: string;
+    footerNoteEn: string;
+  };
+}
+
+const { lang, site } = Astro.props;
+const t = UI[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <BrandMark
+          logo={site.logo}
+          logoDarkBg={site.logoDarkBg}
+          brandName={site.brandName}
+          shortName={site.shortName}
+          href={t.routes.home}
+          variant="dark"
+        />
+        <p class="footer-note">
+          {lang === 'id' ? site.footerNoteId : site.footerNoteEn}
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col__title">{t.common.footerNavTitle}</div>
+        <ul class="footer-links">
+          <li><a href={t.routes.home}>{t.nav.home}</a></li>
+          <li><a href={t.routes.about}>{t.nav.about}</a></li>
+          <li><a href={t.routes.journal}>{t.nav.journal}</a></li>
+          <li><a href={t.routes.gallery}>{t.nav.gallery}</a></li>
+          <li><a href={t.routes.contact}>{t.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col__title">{t.common.footerCatalogTitle}</div>
+        <ul class="footer-links">
+          <li><a href={`${t.routes.products}?category=green-bean`}>{t.common.allGreenBeans}</a></li>
+          <li><a href={`${t.routes.products}?category=roasted-bean`}>{t.common.allRoastedBeans}</a></li>
+          <li><a href={t.routes.products}>{t.common.viewAllProducts}</a></li>
+          <li><a href={t.routes.contact}>{t.common.requestSample}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col__title">{t.common.footerContactTitle}</div>
+        <ul class="footer-links">
+          <li>
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${site.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp: {site.phoneDisplay}
+            </a>
+          </li>
+          <li style="color: var(--text-on-dark-muted); font-size: 0.88rem; white-space: pre-line;">
+            {lang === 'id' ? site.addressId : site.addressEn}
+          </li>
+          <li style="color: var(--accent-caramel); font-size: 0.82rem;">
+            {lang === 'id' ? site.hoursId : site.hoursEn}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        &copy; {year} {site.brandName} &middot; makbunga.com &middot; {t.common.copyright}
+      </span>
+      <div class="footer-bottom__right">
+        {
+          site.instagramUrl && (
+            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+          )
+        }
+        {
+          site.linkedinUrl && (
+            <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          )
+        }
+        <a href="/admin" class="footer-admin-link">
+          {t.common.adminPortal}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

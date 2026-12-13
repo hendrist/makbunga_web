@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /keystatic
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://makbunga.com/sitemap-index.xml

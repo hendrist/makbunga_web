@@ -1,0 +1,84 @@
+---
+import { CATEGORY_LABELS, PROCESS_LABELS, UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  product: {
+    slug: string;
+    name: string;
+    category: string;
+    inStock: boolean;
+    origin: string;
+    altitude: string;
+    process: string;
+    cuppingScore: string;
+    roastLevel?: string;
+    moisture?: string;
+    tastingNotesId: readonly string[];
+    tastingNotesEn: readonly string[];
+    summaryId: string;
+    summaryEn: string;
+    image?: string | null;
+  };
+}
+
+const { lang, product } = Astro.props;
+const t = UI[lang];
+const href = `${t.routes.products}/${product.slug}`;
+const notes = lang === 'id' ? product.tastingNotesId : product.tastingNotesEn;
+const summary = lang === 'id' ? product.summaryId : product.summaryEn;
+const catLabel = CATEGORY_LABELS[product.category]?.[lang] || product.category;
+const procLabel = PROCESS_LABELS[product.process]?.[lang] || product.process;
+const isGreen = product.category === 'green-bean';
+---
+
+<article
+  class="product-card reveal"
+  data-category={product.category}
+  data-process={product.process}
+  data-origin={product.origin.toLowerCase()}
+>
+  <a href={href} class="product-card__media">
+    <img
+      src={product.image || '/images/green-beans-lab.jpg'}
+      alt={product.name}
+      loading="lazy"
+    />
+    <div class="product-card__badges">
+      <span class:list={['badge', isGreen ? 'badge--green' : 'badge--brown']}>
+        {catLabel}
+      </span>
+      {product.cuppingScore && <span class="badge badge--score">SCA {product.cuppingScore}</span>}
+    </div>
+  </a>
+
+  <div class="product-card__body">
+    <div class="product-card__meta">
+      {product.origin} &middot; {procLabel}
+    </div>
+    <h3 class="product-card__title">
+      <a href={href}>{product.name}</a>
+    </h3>
+    <p class="product-card__summary">{summary}</p>
+
+    {
+      notes && notes.length > 0 && (
+        <div class="notes-list">
+          {notes.slice(0, 4).map((note) => (
+            <span class:list={['note-chip', !isGreen && 'note-chip--brown']}>{note}</span>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="product-card__footer">
+      <span class="product-card__spec">
+        {isGreen ? product.altitude : product.roastLevel || product.altitude}
+      </span>
+      <a href={href} class="link-arrow">
+        {t.common.viewDetails}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</article>

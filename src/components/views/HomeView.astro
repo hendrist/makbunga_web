@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../ProductCard.astro';
+import {
+  getHomePage,
+  getAllProducts,
+  getAllJournalPosts,
+  getSiteSettings,
+} from '../../lib/cms';
+import {
+  UI,
+  JOURNAL_CATEGORY_LABELS,
+  formatDate,
+  type Lang,
+} from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const [home, products, posts, site] = await Promise.all([
+  getHomePage(),
+  getAllProducts(),
+  getAllJournalPosts(),
+  getSiteSettings(),
+]);
+
+const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
+const latestPosts = posts.slice(0, 3);
+const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
+  lang === 'id'
+    ? 'Halo Makbunga Coffeelab Indonesia, saya ingin menanyakan katalog & sampel kopi Sulawesi.'
+    : 'Hello Makbunga Coffeelab Indonesia, I would like to inquire about your Sulawesi coffee catalog and samples.'
+)}`;
+---
+
+<BaseLayout lang={lang}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">
+          {lang === 'id' ? home.heroEyebrowId : home.heroEyebrowEn}
+        </span>
+        <h1 class="hero__title">
+          {lang === 'id' ? home.heroTitleId : home.heroTitleEn}
+        </h1>
+        <p class="hero__subtitle">
+          {lang === 'id' ? home.heroSubtitleId : home.heroSubtitleEn}
+        </p>
+        <div class="hero__actions">
+          <a href={t.routes.products} class="btn btn--primary">
+            {t.common.exploreCatalog}
+          </a>
+          <a href={t.routes.contact} class="btn btn--outline">
+            {t.common.requestSample}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div class="hero__frame">
+          <img
+            src={home.heroImage || '/images/uploads/home/hero-sulawesi-coffee.jpg'}
+            alt={site.brandName}
+            loading="eager"
+          />
+        </div>
+        <div class="hero__caption-card">
+          <div class="hero__caption-label">
+            {lang === 'id' ? 'Origin Unggulan Sulawesi' : 'Featured Sulawesi Origins'}
+          </div>
+          <div class="hero__caption-text">
+            Tana Toraja &middot; Enrekang &middot; Mamasa
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="stats-strip" aria-label="Makbunga Metrics">
+    <div class="container stats-strip__grid">
+      {
+        home.stats.map((stat) => (
+          <div class="stat-item reveal">
+            <div class="stat-item__value">{stat.value}</div>
+            <div class="stat-item__label">
+              {lang === 'id' ? stat.labelId : stat.labelEn}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Featured Products: Green Bean & Roasted Bean -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <span class="eyebrow">{t.common.featuredLotsEyebrow}</span>
+          <h2>{t.common.featuredLotsTitle}</h2>
+          <p class="lead">{t.common.featuredLotsDesc}</p>
+        </div>
+        <a href={t.routes.products} class="link-arrow">
+          {t.common.viewAllProducts} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="products-grid">
+        {featuredProducts.map((product) => <ProductCard lang={lang} product={product} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin Terroir Story -->
+  <section class="section section--sand">
+    <div class="container split-grid">
+      <div class="split-grid__copy reveal">
+        <span class="eyebrow">
+          {lang === 'id' ? home.storyEyebrowId : home.storyEyebrowEn}
+        </span>
+        <h2>{lang === 'id' ? home.storyTitleId : home.storyTitleEn}</h2>
+        <p class="lead" style="margin-bottom: 1.75rem;">
+          {lang === 'id' ? home.storyBodyId : home.storyBodyEn}
+        </p>
+        <a href={t.routes.about} class="btn btn--brown">
+          {lang === 'id' ? 'Pelajari Cerita & Origin Kami' : 'Discover Our Story & Origins'}
+        </a>
+      </div>
+
+      <div class="split-grid__media reveal">
+        <div class="editorial-image">
+          <img
+            src={home.storyImage || '/images/uploads/home/sulawesi-origin-harvest.jpg'}
+            alt={lang === 'id' ? home.storyTitleId : home.storyTitleEn}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coffeelab & Quality Pillars -->
+  <section class="section">
+    <div class="container">
+      <div class="split-grid split-grid--reverse">
+        <div class="split-grid__copy reveal">
+          <span class="eyebrow">
+            {lang === 'id' ? home.labEyebrowId : home.labEyebrowEn}
+          </span>
+          <h2>{lang === 'id' ? home.labTitleId : home.labTitleEn}</h2>
+          <p class="lead">
+            {lang === 'id' ? home.labBodyId : home.labBodyEn}
+          </p>
+        </div>
+
+        <div class="split-grid__media reveal">
+          <div class="editorial-image">
+            <img
+              src={home.labImage || '/images/uploads/home/coffee-cupping-lab.jpg'}
+              alt={lang === 'id' ? home.labTitleId : home.labTitleEn}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        {
+          home.pillars.map((pillar) => (
+            <div class="pillar-card reveal">
+              <div class="pillar-card__code">{pillar.code}</div>
+              <h3>{lang === 'id' ? pillar.titleId : pillar.titleEn}</h3>
+              <p>{lang === 'id' ? pillar.descId : pillar.descEn}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal Preview -->
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <span class="eyebrow">{t.common.journalEyebrow}</span>
+          <h2>{t.common.journalTitle}</h2>
+        </div>
+        <a href={t.routes.journal} class="link-arrow">
+          {t.common.viewAllJournal} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="journal-grid">
+        {
+          latestPosts.map((post) => (
+            <article class="journal-card reveal">
+              <a href={`${t.routes.journal}/${post.slug}`} class="journal-card__media">
+                <img
+                  src={post.coverImage || '/images/coffee-cupping-lab.jpg'}
+                  alt={lang === 'id' ? post.titleId : post.titleEn}
+                  loading="lazy"
+                />
+              </a>
+              <div class="journal-card__body">
+                <div class="journal-card__meta">
+                  <span>{JOURNAL_CATEGORY_LABELS[post.category]?.[lang] || post.category}</span>
+                  <span>&middot;</span>
+                  <span>{formatDate(post.publishedDate, lang)}</span>
+                </div>
+                <h3 class="journal-card__title">
+                  <a href={`${t.routes.journal}/${post.slug}`}>
+                    {lang === 'id' ? post.titleId : post.titleEn}
+                  </a>
+                </h3>
+                <p class="journal-card__excerpt">
+                  {lang === 'id' ? post.excerptId : post.excerptEn}
+                </p>
+                <a href={`${t.routes.journal}/${post.slug}`} class="link-arrow">
+                  {t.common.readMore} <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale / Sample CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="cta-band__copy">
+          <span class="eyebrow eyebrow--light">
+            {lang === 'id' ? 'Kemitraan Roastery & Ekspor' : 'Roastery & Export Partnerships'}
+          </span>
+          <h2>{lang === 'id' ? home.ctaTitleId : home.ctaTitleEn}</h2>
+          <p>{lang === 'id' ? home.ctaBodyId : home.ctaBodyEn}</p>
+        </div>
+        <div class="cta-band__actions">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn--light">
+            WhatsApp Coffeelab
+          </a>
+          <a href={t.routes.contact} class="btn btn--ghost-light">
+            {t.common.requestQuoteForm}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

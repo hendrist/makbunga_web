@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAboutPage, renderMarkdown } from '../../lib/cms';
+import { UI, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const about = await getAboutPage();
+const storyHtml = renderMarkdown(lang === 'id' ? about.storyContentId : about.storyContentEn);
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'id' ? 'Tentang & Coffeelab' : 'About & Coffeelab'}
+  description={lang === 'id' ? about.heroLeadId : about.heroLeadEn}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">
+        {lang === 'id' ? 'Profil Perusahaan & Laboratorium' : 'Company Profile & Coffee Lab'}
+      </span>
+      <h1>{lang === 'id' ? about.heroTitleId : about.heroTitleEn}</h1>
+      <p class="lead">{lang === 'id' ? about.heroLeadId : about.heroLeadEn}</p>
+    </div>
+  </section>
+
+  <!-- Main Story & Photo -->
+  <section class="section">
+    <div class="container split-grid" style="align-items: start;">
+      <div class="reveal">
+        <span class="eyebrow">{lang === 'id' ? 'Kisah Makbunga' : 'Our Story'}</span>
+        <h2>{lang === 'id' ? about.storyHeadingId : about.storyHeadingEn}</h2>
+        <div class="prose" set:html={storyHtml} />
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="editorial-image reveal">
+          <img
+            src={about.mainImage || '/images/uploads/about/coffee-cupping-lab.jpg'}
+            alt="Makbunga Coffeelab"
+          />
+        </div>
+        <div class="editorial-image reveal">
+          <img
+            src={about.originImage || '/images/uploads/about/sulawesi-origin-harvest.jpg'}
+            alt="Sulawesi Coffee Harvest"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="section section--sand">
+    <div class="container">
+      <div class="split-grid" style="align-items: stretch;">
+        <div class="pillar-card reveal">
+          <div class="pillar-card__code">{lang === 'id' ? 'VISI' : 'VISION'}</div>
+          <h3>{lang === 'id' ? 'Arah Jangka Panjang' : 'Long-Term Vision'}</h3>
+          <p>{lang === 'id' ? about.visionId : about.visionEn}</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-card__code">{lang === 'id' ? 'MISI' : 'MISSION'}</div>
+          <h3>{lang === 'id' ? 'Komitmen Harian Kami' : 'Our Daily Mission'}</h3>
+          <p>{lang === 'id' ? about.missionId : about.missionEn}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sulawesi Highland Regions -->
+  <section class="section section--forest">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <span class="eyebrow eyebrow--light">
+            {lang === 'id' ? 'Peta Origin Sulawesi' : 'Sulawesi Origin Map'}
+          </span>
+          <h2>
+            {
+              lang === 'id'
+                ? 'Wilayah Dataran Tinggi Sumber Biji Kami'
+                : 'Highland Regions Behind Our Coffee'
+            }
+          </h2>
+        </div>
+      </div>
+
+      <div class="regions-grid">
+        {
+          about.regions.map((region) => (
+            <div class="region-card reveal">
+              <div class="region-card__alt">{region.altitude}</div>
+              <h3>{region.name}</h3>
+              <p>{lang === 'id' ? region.profileId : region.profileEn}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Quality Control Standards -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <span class="eyebrow">
+            {lang === 'id' ? 'Standar Laboratorium' : 'Laboratory Standards'}
+          </span>
+          <h2>
+            {
+              lang === 'id'
+                ? 'Parameter Quality Control Makbunga Coffeelab'
+                : 'Makbunga Coffeelab Quality Control Parameters'
+            }
+          </h2>
+        </div>
+        <a href={t.routes.products} class="btn btn--primary">
+          {t.common.exploreCatalog}
+        </a>
+      </div>
+
+      <div class="qc-grid">
+        {
+          about.labStandards.map((item) => (
+            <div class="qc-card reveal">
+              <div class="qc-card__metric">{item.metric}</div>
+              <div class="qc-card__spec">{item.spec}</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                {lang === 'id' ? item.noteId : item.noteEn}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

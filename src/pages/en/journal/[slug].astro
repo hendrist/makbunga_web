@@ -1,0 +1,16 @@
+---
+import JournalDetailView from '../../../components/views/JournalDetailView.astro';
+import { getAllJournalPosts } from '../../../lib/cms';
+
+export async function getStaticPaths() {
+  const posts = await getAllJournalPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<JournalDetailView lang="en" post={post} />

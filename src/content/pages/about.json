@@ -1,0 +1,62 @@
+{
+  "heroTitleId": "Menjaga Warisan Kopi Sulawesi dengan Pendekatan Ilmiah",
+  "heroTitleEn": "Stewarding Sulawesi's Coffee Heritage Through Lab Precision",
+  "heroLeadId": "Makbunga Coffeelab Indonesia lahir dari keyakinan bahwa kopi dataran tinggi Sulawesi memiliki potensi kelas dunia yang layak disajikan dengan standar riset, transparansi, dan penghargaan tertinggi kepada petani.",
+  "heroLeadEn": "Makbunga Coffeelab Indonesia was founded on the belief that Sulawesi's highland coffees deserve world-class scientific stewardship, full transparency, and lasting value for the growers behind every harvest.",
+  "mainImage": "/images/uploads/about/coffee-cupping-lab.jpg",
+  "originImage": "/images/uploads/about/sulawesi-origin-harvest.jpg",
+  "storyHeadingId": "Antara Alam Pegunungan dan Meja Laboratorium",
+  "storyHeadingEn": "Between Highland Nature and the Cupping Table",
+  "storyContentId": "Sulawesi telah dikenal selama berabad-abad sebagai rumah bagi kopi Arabika berkarakter mendalam. Namun, menjaga konsistensi mutu dari kebun kecil di lereng gunung hingga ke cangkir di kota-kota besar maupun mancanegara menuntut jembatan yang kuat.\n\n**Makbunga Coffeelab Indonesia** hadir sebagai jembatan tersebut. Kami menggabungkan kepekaan tradisi petani lokal dengan perangkat pengukuran modern di laboratorium kopi kami—mulai dari pengendalian fermentasi pasca panen, pengeringan merata di para-para, hingga penyimpanan biji mentah dalam kemasan kedap udara.\n\n### Fokus Kami: Green Bean & Roasted Bean Spesialti\n\nBaik Anda seorang head roaster yang mencari green bean Sulawesi bersih dan konsisten, maupun pemilik kedai kopi yang membutuhkan roasted bean berkarakter stabil setiap pekan, setiap lot Makbunga dikurasi dengan dokumentasi lengkap dari desa asal hingga skor cupping terakhir.",
+  "storyContentEn": "Sulawesi has been celebrated for centuries as a sanctuary for deeply expressive Arabica coffee. Yet translating the beauty of smallholder mountain farms into consistent, clean cups for domestic and global markets requires a disciplined bridge.\n\n**Makbunga Coffeelab Indonesia** was built to be that bridge. We pair the generational wisdom of Sulawesi farmers with modern coffee laboratory practices—guiding selective cherry picking, controlled fermentation, raised-bed drying, and hermetic green-bean storage.\n\n### Our Focus: Specialty Green & Roasted Beans\n\nWhether you are a head roaster seeking clean, traceable Sulawesi green beans or a café partner looking for reliable weekly roasted coffee, every Makbunga lot ships with complete documentation from highland village to final cupping table.",
+  "visionId": "Menjadi laboratorium dan kurator kopi spesialti Sulawesi terdepan di Indonesia yang diakui secara global atas mutu terukur, konsistensi rasa, dan keberlanjutan ekosistem petani.",
+  "visionEn": "To be Indonesia's premier Sulawesi specialty coffee lab and curator, globally respected for measurable cup quality, consistency, and thriving farmer ecosystems.",
+  "missionId": "Mengembangkan protokol pasca panen bersama petani hulu, menyediakan green bean dan roasted bean spesialti terlacak dengan standar laboratorium SCA, serta membangun kemitraan jangka panjang bersama roastery dan kedai kopi.",
+  "missionEn": "To co-develop post-harvest protocols with highland growers, deliver traceable specialty green and roasted beans verified to SCA lab standards, and cultivate long-term partnerships with roasteries and cafés.",
+  "regions": [
+    {
+      "name": "Tana Toraja (Sapan & Rindingallo)",
+      "altitude": "1.600 – 1.900 mdpl",
+      "profileId": "Keasaman jeruk nipis dan beri gelap yang jernih, rasa manis gula aren, serta sentuhan rempah cengkih dan kakao lembut.",
+      "profileEn": "Crisp lime and dark berry acidity, rich palm-sugar sweetness, subtle clove spice, and silky cocoa finish."
+    },
+    {
+      "name": "Enrekang (Kalosi & Lereng Latimojong)",
+      "altitude": "1.450 – 1.750 mdpl",
+      "profileId": "Body halus menyerupai teh hitam, aroma bunga putih, buah persik matang, dan aftertaste cokelat susu yang panjang.",
+      "profileEn": "Silky tea-like body, white-blossom aromatics, ripe stone fruit, and a lingering milk-chocolate finish."
+    },
+    {
+      "name": "Mamasa, Sulawesi Barat",
+      "altitude": "1.500 – 1.800 mdpl",
+      "profileId": "Kompleksitas buah tropis matang, karamel hangat, tekstur sirup penuh, sangat memikat pada proses natural dan honey.",
+      "profileEn": "Complex ripe tropical fruits, warm caramel sweetness, and syrupy mouthfeel—especially expressive in natural and honey lots."
+    }
+  ],
+  "labStandards": [
+    {
+      "metric": "Moisture Content",
+      "spec": "10.5% – 11.8%",
+      "noteId": "Diukur presisi sebelum dan sesudah resting agar stabil saat pengiriman jauh maupun sangrai.",
+      "noteEn": "Precisely calibrated before and after resting for shipping stability and uniform roasting."
+    },
+    {
+      "metric": "Water Activity (aw)",
+      "spec": "< 0.60 aw",
+      "noteId": "Menjaga kesegaran aroma green bean selama masa simpan panjang di gudang terkendali.",
+      "noteEn": "Preserves green-bean aromatic vitality across extended storage and international transit."
+    },
+    {
+      "metric": "Defect Grading",
+      "spec": "Grade 1 (0 Primary)",
+      "noteId": "Sortasi mesin dan tangan berlapis untuk memastikan kebersihan lot spesialti.",
+      "noteEn": "Multi-stage density and hand sorting ensuring spotless specialty-grade green lots."
+    },
+    {
+      "metric": "SCA Cupping Protocol",
+      "spec": "≥ 85.00 pts",
+      "noteId": "Evaluasi sensori rutin pada setiap lot panen dan setiap batch profil sangrai.",
+      "noteEn": "Routine blind sensory verification across every harvest lot and production roast batch."
+    }
+  ]
+}

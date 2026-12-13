@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../ProductCard.astro';
+import { getAllProducts, getSiteSettings, renderMarkdown } from '../../lib/cms';
+import { CATEGORY_LABELS, PROCESS_LABELS, UI, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  product: {
+    slug: string;
+    name: string;
+    category: string;
+    inStock: boolean;
+    origin: string;
+    altitude: string;
+    varietal: string;
+    process: string;
+    cuppingScore: string;
+    roastLevel?: string;
+    moisture?: string;
+    screenSize?: string;
+    harvestSeason?: string;
+    packagingId: string;
+    packagingEn: string;
+    priceDisplayId: string;
+    priceDisplayEn: string;
+    tastingNotesId: readonly string[];
+    tastingNotesEn: readonly string[];
+    summaryId: string;
+    summaryEn: string;
+    descriptionId: string;
+    descriptionEn: string;
+    image?: string | null;
+  };
+}
+
+const { lang, product } = Astro.props;
+const t = UI[lang];
+const [site, allProducts] = await Promise.all([getSiteSettings(), getAllProducts()]);
+
+const isGreen = product.category === 'green-bean';
+const catLabel = CATEGORY_LABELS[product.category]?.[lang] || product.category;
+const procLabel = PROCESS_LABELS[product.process]?.[lang] || product.process;
+const notes = lang === 'id' ? product.tastingNotesId : product.tastingNotesEn;
+const summary = lang === 'id' ? product.summaryId : product.summaryEn;
+const descHtml = renderMarkdown(lang === 'id' ? product.descriptionId : product.descriptionEn);
+const related = allProducts.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+const waText =
+  lang === 'id'
+    ? `Halo Makbunga Coffeelab Indonesia, saya tertarik dengan lot "${product.name}" (${catLabel}). Mohon info ketersediaan, sampel, dan penawarannya.`
+    : `Hello Makbunga Coffeelab Indonesia, I am interested in "${product.name}" (${catLabel}). Could you share availability, sample options, and pricing?`;
+
+const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+---
+
+<BaseLayout lang={lang} title={product.name} description={summary} ogImage={product.image}>
+  <section class="section" style="padding-top: 2.5rem;">
+    <div class="container">
+      <div style="margin-bottom: 2rem;">
+        <a href={t.routes.products} class="link-arrow">
+          <span aria-hidden="true">&larr;</span> {t.common.backToProducts}
+        </a>
+      </div>
+
+      <div class="product-detail-grid">
+        <div>
+          <div class="editorial-image" style="aspect-ratio: 4 / 3;">
+            <img
+              src={product.image || '/images/green-beans-lab.jpg'}
+              alt={product.name}
+            />
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1rem;">
+            <span class:list={['badge', isGreen ? 'badge--green' : 'badge--brown']}>
+              {catLabel}
+            </span>
+            <span class="badge badge--sage">
+              {product.inStock ? t.common.inStock : t.common.seasonal}
+            </span>
+            {
+              product.cuppingScore && (
+                <span class="badge badge--score">
+                  {t.common.cuppingScore}: {product.cuppingScore}
+                </span>
+              )
+            }
+          </div>
+
+          <h1 style="font-size: clamp(2.1rem, 3.8vw, 3.2rem); margin-bottom: 0.9rem;">
+            {product.name}
+          </h1>
+          <p class="lead" style="margin-bottom: 1.5rem;">{summary}</p>
+
+          {
+            notes && notes.length > 0 && (
+              <div style="margin-bottom: 1.5rem;">
+                <div
+                  style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-brown); margin-bottom: 0.6rem;"
+                >
+                  {t.common.tastingNotes}
+                </div>
+                <div class="notes-list">
+                  {notes.map((n) => (
+                    <span class:list={['note-chip', !isGreen && 'note-chip--brown']}>{n}</span>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+
+          <!-- Lab Specification Grid -->
+          <div class="spec-table">
+            <div class="spec-box">
+              <div class="spec-box__label">{t.common.origin}</div>
+              <div class="spec-box__value">{product.origin}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box__label">{t.common.altitude}</div>
+              <div class="spec-box__value">{product.altitude}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box__label">{t.common.varietal}</div>
+              <div class="spec-box__value">{product.varietal}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box__label">{t.common.process}</div>
+              <div class="spec-box__value">{procLabel}</div>
+            </div>
+            {
+              isGreen && product.moisture && (
+                <div class="spec-box">
+                  <div class="spec-box__label">{t.common.moisture}</div>
+                  <div class="spec-box__value">{product.moisture}</div>
+                </div>
+              )
+            }
+            {
+              isGreen && product.screenSize && (
+                <div class="spec-box">
+                  <div class="spec-box__label">{t.common.screenSize}</div>
+                  <div class="spec-box__value">{product.screenSize}</div>
+                </div>
+              )
+            }
+            {
+              !isGreen && product.roastLevel && (
+                <div class="spec-box">
+                  <div class="spec-box__label">{t.common.roastLevel}</div>
+                  <div class="spec-box__value">{product.roastLevel}</div>
+                </div>
+              )
+            }
+            {
+              product.harvestSeason && (
+                <div class="spec-box">
+                  <div class="spec-box__label">{t.common.harvest}</div>
+                  <div class="spec-box__value">{product.harvestSeason}</div>
+                </div>
+              )
+            }
+            <div class="spec-box">
+              <div class="spec-box__label">{t.common.packaging}</div>
+              <div class="spec-box__value">
+                {lang === 'id' ? product.packagingId : product.packagingEn}
+              </div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box__label">{t.common.pricing}</div>
+              <div class="spec-box__value">
+                {lang === 'id' ? product.priceDisplayId : product.priceDisplayEn}
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 1.75rem 0 2.25rem;">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              {t.common.orderViaWhatsapp}
+            </a>
+            <a href={`${t.routes.contact}?lot=${encodeURIComponent(product.name)}`} class="btn btn--outline">
+              {t.common.requestQuoteForm}
+            </a>
+          </div>
+
+          <div class="prose" set:html={descHtml} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Lots -->
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <span class="eyebrow">
+            {lang === 'id' ? 'Eksplorasi Lot Lainnya' : 'Explore More Lots'}
+          </span>
+          <h2>
+            {lang === 'id' ? 'Kopi Sulawesi Pilihan Lainnya' : 'Other Sulawesi Selections'}
+          </h2>
+        </div>
+        <a href={t.routes.products} class="link-arrow">
+          {t.common.viewAllProducts} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="products-grid">
+        {related.map((item) => <ProductCard lang={lang} product={item} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

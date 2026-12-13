@@ -1,0 +1,72 @@
+{
+  "heroEyebrowId": "Sulawesi Specialty Coffee Lab & Roastery",
+  "heroEyebrowEn": "Sulawesi Specialty Coffee Lab & Roastery",
+  "heroTitleId": "Dari Lereng Hijau Sulawesi ke Cangkir Presisi",
+  "heroTitleEn": "From Sulawesi's Verdant Highlands to Precision Cups",
+  "heroSubtitleId": "Makbunga Coffeelab Indonesia menghadirkan green bean dan roasted bean spesialti terpilih dari Tana Toraja, Enrekang, hingga Mamasa—dikurasi secara ilmiah dengan transparansi penuh bersama petani mitra.",
+  "heroSubtitleEn": "Makbunga Coffeelab Indonesia curates traceable specialty green beans and artisan roasted beans from Tana Toraja, Enrekang, and Mamasa—verified through disciplined coffee lab science and direct farmer partnerships.",
+  "heroImage": "/images/uploads/home/hero-sulawesi-coffee.jpg",
+  "stats": [
+    {
+      "value": "1.450–1.900m",
+      "labelId": "Ketinggian Kebun Arabika Sulawesi",
+      "labelEn": "Sulawesi Arabica Growing Elevation"
+    },
+    {
+      "value": "85.5–88+",
+      "labelId": "Rentang Skor Cupping Standar SCA",
+      "labelEn": "SCA Cupping Score Range"
+    },
+    {
+      "value": "100%",
+      "labelId": "Lot Terlacak Langsung ke Petani",
+      "labelEn": "Directly Traceable Micro-Lots"
+    },
+    {
+      "value": "Grade 1",
+      "labelId": "Sortasi Cacat Nol & Kadar Air Terukur",
+      "labelEn": "Zero-Primary-Defect & Calibrated Moisture"
+    }
+  ],
+  "storyEyebrowId": "Akar & Terroir Sulawesi",
+  "storyEyebrowEn": "Sulawesi Roots & Terroir",
+  "storyTitleId": "Kekayaan Botani Pegunungan Sulawesi dalam Setiap Lot",
+  "storyTitleEn": "The Botanical Richness of Sulawesi's Highlands in Every Lot",
+  "storyBodyId": "Di bawah naungan kabut pegunungan Latimojong, Toraja, dan Mamasa, pohon kopi Arabika tumbuh perlahan di tanah vulkanik yang subur. Kami bekerja langsung di hulu—mendampingi petik merah selektif, fermentasi terkendali, hingga penjemuran di para-para bambu—untuk menjaga karakter alami rempah halus, gula aren, dan keasaman buah tropis yang menjadi ciri khas Sulawesi.",
+  "storyBodyEn": "Beneath the highland mists of Latimojong, Toraja, and Mamasa, Arabica trees mature slowly in mineral-rich volcanic soil. We work directly at origin—guiding selective red-cherry harvesting, controlled fermentation, and raised bamboo-bed drying—preserving Sulawesi's unmistakable signature of delicate spice, palm sweetness, and vibrant highland fruit.",
+  "storyImage": "/images/uploads/home/sulawesi-origin-harvest.jpg",
+  "labEyebrowId": "Coffeelab & Quality Control",
+  "labEyebrowEn": "Coffeelab & Quality Control",
+  "labTitleId": "Presisi Laboratorium untuk Green Bean & Roasted Bean",
+  "labTitleEn": "Laboratory Precision for Green & Roasted Beans",
+  "labBodyId": "Setiap karung green bean yang keluar dari Makbunga Coffeelab melewati analisis fisik kadar air, aktivitas air (water activity), uji densitas, grading ukuran biji, serta sesi cupping buta oleh panelis terkalibrasi. Untuk lini roasted bean, kami merancang profil sangrai yang menonjolkan kejernihan rasa dan konsistensi seduh bagi roastery, kedai kopi, maupun ekspor.",
+  "labBodyEn": "Every bag leaving Makbunga Coffeelab undergoes physical moisture and water-activity analysis, density testing, screen-size grading, and blind cupping by calibrated tasters. For our roasted line, we craft reproducible roast curves highlighting clarity, sweetness, and balance for cafés, roasters, and international buyers.",
+  "labImage": "/images/uploads/home/coffee-cupping-lab.jpg",
+  "pillars": [
+    {
+      "code": "01",
+      "titleId": "Kemitraan Hulu Berkelanjutan",
+      "titleEn": "Direct Origin Partnerships",
+      "descId": "Pembelian adil langsung dari kelompok tani dataran tinggi Sulawesi dengan pendampingan praktik budidaya dan pasca panen ramah lingkungan.",
+      "descEn": "Fair, transparent sourcing directly from Sulawesi highland farmer groups alongside sustainable agronomy and post-harvest mentorship."
+    },
+    {
+      "code": "02",
+      "titleId": "Analisis Fisik & Sensori Terukur",
+      "titleEn": "Measurable Lab & Sensory QC",
+      "descId": "Setiap lot dilengkapi laporan kadar air, densitas, klasifikasi cacat hijau, dan catatan cupping standar SCA sebelum dikemas.",
+      "descEn": "Every micro-lot includes documented moisture, bean density, green defect grading, and SCA cupping reports prior to dispatch."
+    },
+    {
+      "code": "03",
+      "titleId": "Suplai Green Bean & Roasted Bean",
+      "titleEn": "Green & Roasted Bean Supply",
+      "descId": "Melayani kebutuhan roastery lokal, eksportir green bean (GrainPro 30/60 kg), hingga pasokan roasted bean segar untuk kedai kopi dan hospitality.",
+      "descEn": "Serving domestic roasteries and global green buyers (30/60 kg GrainPro) as well as fresh specialty roasted beans for cafés and hospitality."
+    }
+  ],
+  "ctaTitleId": "Siap Mencicipi Lot Panen Sulawesi Terbaru?",
+  "ctaTitleEn": "Ready to Cup Our Latest Sulawesi Harvest?",
+  "ctaBodyId": "Minta sample box green bean maupun roasted bean untuk roastery, kedai kopi, atau kebutuhan ekspor Anda. Tim Coffeelab kami siap mendiskusikan spesifikasi lot yang paling tepat.",
+  "ctaBodyEn": "Request green or roasted sample boxes for your roastery, café, or export program. Our Coffeelab team is ready to match you with the ideal Sulawesi lots."
+}

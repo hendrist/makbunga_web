@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../ProductCard.astro';
+import { getAllProducts } from '../../lib/cms';
+import { PROCESS_LABELS, UI, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const products = await getAllProducts();
+const processes = Array.from(new Set(products.map((p) => p.process)));
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'id' ? 'Katalog Kopi Sulawesi — Green & Roasted Bean' : 'Sulawesi Coffee Catalog — Green & Roasted Beans'}
+  description={
+    lang === 'id'
+      ? 'Katalog green bean dan roasted bean spesialti Sulawesi dari Makbunga Coffeelab Indonesia: Tana Toraja, Enrekang Kalosi, dan Mamasa.'
+      : 'Browse traceable Sulawesi specialty green beans and roasted beans from Makbunga Coffeelab Indonesia: Tana Toraja, Enrekang Kalosi, and Mamasa.'
+  }
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">
+        {lang === 'id' ? 'Katalog Kopi Spesialti' : 'Specialty Coffee Catalog'}
+      </span>
+      <h1>
+        {lang === 'id' ? 'Green Bean & Roasted Bean Sulawesi' : 'Sulawesi Green & Roasted Beans'}
+      </h1>
+      <p class="lead">
+        {
+          lang === 'id'
+            ? 'Pilih kategori biji mentah untuk roastery & ekspor, atau biji sangrai segar untuk kedai kopi dan seduh harian. Seluruh lot dapat disesuaikan dengan kebutuhan sampel.'
+            : 'Filter between export-ready green beans for roasteries or freshly roasted specialty lots for cafés and daily brewing. Sample boxes available upon request.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Category filter">
+          <button type="button" class="filter-tab is-active" data-filter-cat="all">
+            {t.common.filterAll} ({products.length})
+          </button>
+          <button type="button" class="filter-tab" data-filter-cat="green-bean">
+            Green Bean ({products.filter((p) => p.category === 'green-bean').length})
+          </button>
+          <button type="button" class="filter-tab" data-filter-cat="roasted-bean">
+            Roasted Bean ({products.filter((p) => p.category === 'roasted-bean').length})
+          </button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="process-filter" class="filter-select" aria-label={t.common.process}>
+            <option value="all">{t.common.allProcesses}</option>
+            {
+              processes.map((proc) => (
+                <option value={proc}>{PROCESS_LABELS[proc]?.[lang] || proc}</option>
+              ))
+            }
+          </select>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="products-grid">
+        {products.map((product) => <ProductCard lang={lang} product={product} />)}
+      </div>
+
+      <p
+        id="catalog-empty"
+        style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-muted);"
+      >
+        {t.common.noResults}
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const tabs = document.querySelectorAll('[data-filter-cat]');
+      const procSelect = document.getElementById('process-filter');
+      const cards = document.querySelectorAll('#catalog-grid .product-card');
+      const emptyMsg = document.getElementById('catalog-empty');
+
+      let activeCat = 'all';
+      const params = new URLSearchParams(window.location.search);
+      const urlCat = params.get('category');
+      if (urlCat === 'green-bean' || urlCat === 'roasted-bean') {
+        activeCat = urlCat;
+      }
+
+      function applyFilters() {
+        const activeProc = procSelect ? procSelect.value : 'all';
+        let visible = 0;
+
+        tabs.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-filter-cat') === activeCat);
+        });
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const proc = card.getAttribute('data-process');
+          const matchCat = activeCat === 'all' || cat === activeCat;
+          const matchProc = activeProc === 'all' || proc === activeProc;
+          const show = matchCat && matchProc;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (emptyMsg) emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-filter-cat') || 'all';
+          applyFilters();
+        });
+      });
+
+      if (procSelect) {
+        procSelect.addEventListener('change', applyFilters);
+      }
+
+      applyFilters();
+    })();
+  </script>
+</BaseLayout>

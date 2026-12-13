@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllGalleryItems } from '../../lib/cms';
+import { GALLERY_CATEGORY_LABELS, UI, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const items = await getAllGalleryItems();
+const categories = ['origin', 'green-bean', 'coffeelab', 'roasted-bean'];
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'id' ? 'Galeri Kebun, Lab & Roastery' : 'Farms, Lab & Roastery Gallery'}
+  description={
+    lang === 'id'
+      ? 'Dokumentasi visual perkebunan kopi Sulawesi, sortasi green bean, meja cupping, dan proses sangrai Makbunga Coffeelab Indonesia.'
+      : 'Visual archive of Sulawesi coffee farms, green bean grading, cupping sessions, and artisan roasting at Makbunga Coffeelab Indonesia.'
+  }
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">
+        {lang === 'id' ? 'Dokumentasi Visual' : 'Visual Archive'}
+      </span>
+      <h1>
+        {lang === 'id' ? 'Dari Kebun Sulawesi hingga Meja Cupping' : 'From Sulawesi Slopes to the Cupping Table'}
+      </h1>
+      <p class="lead">
+        {
+          lang === 'id'
+            ? 'Potret perjalanan biji kopi spesialti kami. Seluruh foto di halaman ini dapat ditambah atau diperbarui kapan saja melalui Admin CMS.'
+            : 'Snapshots of our highland coffee journey. Every photo on this page can be uploaded or updated anytime via the CMS Admin.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Gallery filter">
+          <button type="button" class="filter-tab is-active" data-gal-cat="all">
+            {t.common.filterAll} ({items.length})
+          </button>
+          {
+            categories.map((cat) => (
+              <button type="button" class="filter-tab" data-gal-cat={cat}>
+                {GALLERY_CATEGORY_LABELS[cat]?.[lang] || cat}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid">
+        {
+          items.map((item) => {
+            const title = lang === 'id' ? item.titleId : item.titleEn;
+            const caption = lang === 'id' ? item.captionId : item.captionEn;
+            const imgSrc = item.image || '/images/hero-sulawesi-coffee.jpg';
+            return (
+              <button
+                type="button"
+                class="gallery-card reveal"
+                data-gal-item-cat={item.category}
+                data-lb-src={imgSrc}
+                data-lb-title={title}
+                data-lb-loc={item.location}
+                data-lb-caption={caption}
+              >
+                <div class="gallery-card__img-wrap">
+                  <img src={imgSrc} alt={title} loading="lazy" />
+                </div>
+                <div class="gallery-card__caption">
+                  <div class="gallery-card__loc">{item.location}</div>
+                  <div class="gallery-card__title">{title}</div>
+                  <div class="gallery-card__desc">{caption}</div>
+                </div>
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox__panel">
+      <button type="button" id="lb-close" class="lightbox__close" aria-label="Close">
+        &times;
+      </button>
+      <img id="lb-img" class="lightbox__img" src="" alt="" />
+      <div class="lightbox__meta">
+        <div id="lb-loc" class="gallery-card__loc"></div>
+        <h3 id="lb-title" style="margin-bottom: 0.45rem;"></h3>
+        <p id="lb-caption" style="color: var(--text-muted); margin: 0;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const tabs = document.querySelectorAll('[data-gal-cat]');
+      const cards = document.querySelectorAll('[data-gal-item-cat]');
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbLoc = document.getElementById('lb-loc');
+      const lbCaption = document.getElementById('lb-caption');
+      const lbClose = document.getElementById('lb-close');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-gal-cat');
+          tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
+          cards.forEach((card) => {
+            const show = cat === 'all' || card.getAttribute('data-gal-item-cat') === cat;
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      function closeLb() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!lightbox || !lbImg || !lbTitle || !lbLoc || !lbCaption) return;
+          lbImg.setAttribute('src', card.getAttribute('data-lb-src') || '');
+          lbImg.setAttribute('alt', card.getAttribute('data-lb-title') || '');
+          lbTitle.textContent = card.getAttribute('data-lb-title') || '';
+          lbLoc.textContent = card.getAttribute('data-lb-loc') || '';
+          lbCaption.textContent = card.getAttribute('data-lb-caption') || '';
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      lbClose?.addEventListener('click', closeLb);
+      lightbox?.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLb();
+      });
+    })();
+  </script>
+</BaseLayout>

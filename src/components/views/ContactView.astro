@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../../lib/cms';
+import { UI, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const cf = t.common.contactForm;
+const site = await getSiteSettings();
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'id' ? 'Kontak & Permintaan Sampel' : 'Contact & Sample Inquiry'}
+  description={
+    lang === 'id'
+      ? 'Hubungi Makbunga Coffeelab Indonesia untuk permintaan sampel green bean, roasted bean wholesale, private label, dan kemitraan kopi Sulawesi.'
+      : 'Contact Makbunga Coffeelab Indonesia for Sulawesi green bean samples, roasted wholesale contracts, private label roasting, and lab visits.'
+  }
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">
+        {lang === 'id' ? 'Hubungi Coffeelab Kami' : 'Connect With Our Coffeelab'}
+      </span>
+      <h1>
+        {lang === 'id' ? 'Diskusikan Kebutuhan Kopi Sulawesi Anda' : 'Let’s Discuss Your Sulawesi Coffee Needs'}
+      </h1>
+      <p class="lead">
+        {
+          lang === 'id'
+            ? 'Baik untuk kebutuhan green bean grosir/ekspor, suplai roasted bean kedai kopi, maupun kunjungan cupping di laboratorium kami.'
+            : 'Whether you are sourcing wholesale green beans, café roasted coffee supply, or booking a private cupping session at our lab.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <aside class="contact-info-card reveal">
+        <div>
+          <span class="eyebrow eyebrow--light">Makbunga Coffeelab</span>
+          <h2>{lang === 'id' ? 'Informasi Kontak' : 'Direct Contact'}</h2>
+          <p style="color: var(--text-on-dark-muted); font-size: 0.94rem;">
+            {lang === 'id' ? site.taglineId : site.taglineEn}
+          </p>
+        </div>
+
+        <div class="contact-info-list">
+          <div>
+            <div class="contact-info-item__label">Email</div>
+            <a href={`mailto:${site.contactEmail}`} class="contact-info-item__val">
+              {site.contactEmail}
+            </a>
+          </div>
+          <div>
+            <div class="contact-info-item__label">WhatsApp / Phone</div>
+            <a
+              href={`https://wa.me/${site.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-info-item__val"
+            >
+              {site.phoneDisplay}
+            </a>
+          </div>
+          <div>
+            <div class="contact-info-item__label">
+              {lang === 'id' ? 'Lokasi' : 'Location'}
+            </div>
+            <div class="contact-info-item__val">
+              {lang === 'id' ? site.addressId : site.addressEn}
+            </div>
+          </div>
+          <div>
+            <div class="contact-info-item__label">
+              {lang === 'id' ? 'Jam Operasional' : 'Operating Hours'}
+            </div>
+            <div class="contact-info-item__val">
+              {lang === 'id' ? site.hoursId : site.hoursEn}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="form-card reveal">
+        <h2 style="font-size: 2rem; margin-bottom: 0.45rem;">{cf.title}</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">{cf.subtitle}</p>
+
+        <form
+          id="inquiry-form"
+          class="form-grid"
+          data-wa={site.whatsappNumber}
+          data-email={site.contactEmail}
+          data-sent-note={cf.sentNote}
+        >
+          <div class="form-field">
+            <label for="inq-name">{cf.name} *</label>
+            <input id="inq-name" name="name" type="text" required />
+          </div>
+
+          <div class="form-field">
+            <label for="inq-company">{cf.company}</label>
+            <input id="inq-company" name="company" type="text" />
+          </div>
+
+          <div class="form-field">
+            <label for="inq-email">{cf.email} *</label>
+            <input id="inq-email" name="email" type="email" required />
+          </div>
+
+          <div class="form-field">
+            <label for="inq-phone">{cf.whatsapp}</label>
+            <input id="inq-phone" name="phone" type="tel" />
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="inq-interest">{cf.interest}</label>
+            <select id="inq-interest" name="interest">
+              {cf.interestOptions.map((opt) => <option value={opt}>{opt}</option>)}
+            </select>
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="inq-message">{cf.message} *</label>
+            <textarea id="inq-message" name="message" rows="5" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" data-channel="whatsapp" class="btn btn--primary">
+              {cf.submitWhatsapp}
+            </button>
+            <button type="button" id="btn-send-email" class="btn btn--outline">
+              {cf.submitEmail}
+            </button>
+          </div>
+
+          <p
+            id="form-feedback"
+            class="form-field--full"
+            style="display: none; color: var(--accent-green); font-size: 0.88rem; font-weight: 500; margin: 0;"
+          >
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('inquiry-form');
+      const msgInput = document.getElementById('inq-message');
+      const emailBtn = document.getElementById('btn-send-email');
+      const feedback = document.getElementById('form-feedback');
+
+      // Pre-fill selected lot from query param if coming from product detail
+      const params = new URLSearchParams(window.location.search);
+      const lot = params.get('lot');
+      if (lot && msgInput) {
+        msgInput.value = `Tertarik dengan lot: ${lot}\nEstimasi kebutuhan / sampel: `;
+      }
+
+      function buildMessage() {
+        const fd = new FormData(form);
+        return [
+          'Halo Makbunga Coffeelab Indonesia,',
+          '',
+          `Nama: ${fd.get('name') || '-'}`,
+          `Perusahaan/Kedai: ${fd.get('company') || '-'}`,
+          `Email: ${fd.get('email') || '-'}`,
+          `WhatsApp: ${fd.get('phone') || '-'}`,
+          `Kebutuhan: ${fd.get('interest') || '-'}`,
+          '',
+          'Pesan:',
+          `${fd.get('message') || '-'}`,
+        ].join('\n');
+      }
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wa = form.getAttribute('data-wa') || '6281241008899';
+        const text = buildMessage();
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        if (feedback) {
+          feedback.textContent = form.getAttribute('data-sent-note') || '';
+          feedback.style.display = 'block';
+        }
+      });
+
+      emailBtn?.addEventListener('click', () => {
+        if (!form.reportValidity()) return;
+        const email = form.getAttribute('data-email') || 'hello@makbunga.com';
+        const fd = new FormData(form);
+        const subject = `[makbunga.com] ${fd.get('interest') || 'Coffee Inquiry'} - ${fd.get('name') || ''}`;
+        const body = buildMessage();
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (feedback) {
+          feedback.textContent = form.getAttribute('data-sent-note') || '';
+          feedback.style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

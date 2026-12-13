@@ -1,0 +1,139 @@
+---
+import BrandMark from './BrandMark.astro';
+import { UI, getAlternateUrl, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+  site: {
+    brandName: string;
+    shortName: string;
+    logo?: string | null;
+    logoDarkBg?: string | null;
+  };
+}
+
+const { lang, currentPath, site } = Astro.props;
+const t = UI[lang];
+const cleanPath = currentPath.replace(/\/+$/, '') || '/';
+
+const navItems = [
+  { label: t.nav.home, href: t.routes.home },
+  { label: t.nav.about, href: t.routes.about },
+  { label: t.nav.products, href: t.routes.products },
+  { label: t.nav.journal, href: t.routes.journal },
+  { label: t.nav.gallery, href: t.routes.gallery },
+  { label: t.nav.contact, href: t.routes.contact },
+];
+
+const isCurrent = (href: string) => {
+  const cleanHref = href.replace(/\/+$/, '') || '/';
+  if (cleanHref === '/' || cleanHref === '/en') return cleanPath === cleanHref;
+  return cleanPath === cleanHref || cleanPath.startsWith(cleanHref + '/');
+};
+
+const idUrl = getAlternateUrl(currentPath, 'id');
+const enUrl = getAlternateUrl(currentPath, 'en');
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <BrandMark
+      logo={site.logo}
+      logoDarkBg={site.logoDarkBg}
+      brandName={site.brandName}
+      shortName={site.shortName}
+      href={t.routes.home}
+      variant="light"
+    />
+
+    <nav class="site-nav" aria-label={lang === 'id' ? 'Navigasi Utama' : 'Main Navigation'}>
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="site-nav__link"
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <a
+          href={idUrl}
+          class:list={['lang-switch__item', lang === 'id' && 'lang-switch__item--active']}
+          hreflang="id"
+        >
+          ID
+        </a>
+        <a
+          href={enUrl}
+          class:list={['lang-switch__item', lang === 'en' && 'lang-switch__item--active']}
+          hreflang="en"
+        >
+          EN
+        </a>
+      </div>
+
+      <a href={t.routes.contact} class="btn btn--primary btn--sm header-cta">
+        {t.nav.inquire}
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label={lang === 'id' ? 'Buka menu navigasi' : 'Open navigation menu'}
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+  <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+    {
+      navItems.map((item) => (
+        <a href={item.href} class="mobile-drawer__link">
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <a href={t.routes.contact} class="btn btn--primary">
+    {t.nav.inquire}
+  </a>
+</div>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!btn || !drawer) return;
+
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+  })();
+</script>
