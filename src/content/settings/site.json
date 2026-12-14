@@ -1,6 +1,8 @@
 {
   "brandName": "Makbunga Coffeelab Indonesia",
   "shortName": "Makbunga Coffeelab",
+  "logo": "/images/uploads/site/logo.png",
+  "favicon": "/images/uploads/site/favicon.png",
   "taglineId": "Kopi Spesialti Dataran Tinggi Sulawesi — Green Bean & Roasted Bean",
   "taglineEn": "Sulawesi Highland Specialty Coffee — Green Bean & Roasted Bean",
   "seoDescriptionId": "Makbunga Coffeelab Indonesia adalah laboratorium kopi, kurator green bean, dan roastery kopi spesialti asal dataran tinggi Sulawesi (Toraja, Enrekang, Mamasa) untuk pasar nasional dan ekspor.",
@@ -12,8 +14,7 @@
   "addressEn": "Makbunga Coffeelab & Roastery\nMakassar & Tana Toraja, South Sulawesi, Indonesia",
   "hoursId": "Senin – Sabtu, 08.30 – 17.30 WITA",
   "hoursEn": "Monday – Saturday, 08:30 – 17:30 WITA",
-  "instagramUrl": "https://instagram.com/makbungacoffeelab",
-  "linkedinUrl": "https://linkedin.com",
+  "instagramUrl": "https://www.instagram.com/makbunga.coffeelab.id/",
   "footerNoteId": "Menghubungkan petani kopi dataran tinggi Sulawesi dengan roastery dan penikmat kopi spesialti melalui riset pasca panen, cupping terukur, dan transparansi penuh.",
   "footerNoteEn": "Connecting Sulawesi highland coffee growers with discerning roasteries and coffee lovers through post-harvest research, calibrated cupping, and full traceability."
 }

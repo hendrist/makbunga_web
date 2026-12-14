@@ -350,10 +350,19 @@ p:last-child {
 }
 
 .brand-logo-img {
-  height: 44px;
+  height: 54px;
   width: auto;
-  max-width: 190px;
+  max-width: 175px;
   object-fit: contain;
+}
+
+.brand-link--light .brand-logo-img {
+  height: 58px;
+  max-width: 195px;
+  background: var(--bg-cream);
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(181, 132, 88, 0.42);
 }
 
 .brand-wordmark {
