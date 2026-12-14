@@ -37,13 +37,13 @@ export default config({
       name: 'Makbunga Coffeelab CMS',
     },
     navigation: {
-      'Pengaturan & Halaman': ['siteSettings', 'homePage', 'aboutPage'],
+      'Pengaturan & Halaman': ['siteSettings', 'homePage', 'aboutPage', 'linkPage'],
       'Katalog & Konten': ['products', 'journal', 'gallery'],
     },
   },
   singletons: {
     siteSettings: singleton({
-      label: 'Pengaturan Situs & Logo',
+      label: 'Pengaturan Situs, Logo & Icon',
       path: 'src/content/settings/site',
       format: { data: 'json' },
       schema: {
@@ -70,6 +70,13 @@ export default config({
           directory: 'public/images/uploads/site',
           publicPath: '/images/uploads/site/',
         }),
+        favicon: fields.image({
+          label: 'Icon Web / Favicon (PNG/SVG persegi, misal 512x512)',
+          description:
+            'Icon kecil yang muncul di tab browser dan bookmark makbunga.com.',
+          directory: 'public/images/uploads/site',
+          publicPath: '/images/uploads/site/',
+        }),
         taglineId: fields.text({
           label: 'Tagline (Bahasa Indonesia)',
           defaultValue: 'Kopi Spesialti Dataran Tinggi Sulawesi — Green Bean & Roasted Bean',
@@ -91,12 +98,12 @@ export default config({
           defaultValue: 'hello@makbunga.com',
         }),
         whatsappNumber: fields.text({
-          label: 'Nomor WhatsApp (Format Internasional tanpa +, misal 6281234567890)',
-          defaultValue: '6281241008899',
+          label: 'Nomor WhatsApp (Format Internasional tanpa +, misal 6285399999027)',
+          defaultValue: '6285399999027',
         }),
         phoneDisplay: fields.text({
           label: 'Nomor Telepon Tampil',
-          defaultValue: '+62 812-4100-8899',
+          defaultValue: '+62 853-9999-9027',
         }),
         addressId: fields.text({
           label: 'Alamat Coffeelab & Roastery (ID)',
@@ -255,6 +262,78 @@ export default config({
           {
             label: 'Standar Quality Control Coffeelab',
             itemLabel: (props) => props.fields.metric.value || 'Standar',
+          }
+        ),
+      },
+    }),
+
+    linkPage: singleton({
+      label: 'Halaman Link (/link)',
+      path: 'src/content/pages/link',
+      format: { data: 'json' },
+      schema: {
+        title: fields.text({
+          label: 'Judul Profil',
+          defaultValue: 'Makbunga Coffeelab Indonesia',
+          validation: { isRequired: true },
+        }),
+        subtitle: fields.text({
+          label: 'Subjudul / Tagline',
+          defaultValue: 'Sulawesi Specialty Coffee • Green Bean & Roasted Bean',
+        }),
+        bio: fields.text({
+          label: 'Deskripsi Singkat',
+          multiline: true,
+        }),
+        avatarImage: fields.image({
+          label: 'Foto Profil / Logo Khusus Halaman Link (Opsional)',
+          description:
+            'Jika kosong, otomatis memakai Logo Utama dari Pengaturan Situs.',
+          directory: 'public/images/uploads/site',
+          publicPath: '/images/uploads/site/',
+        }),
+        links: fields.array(
+          fields.object({
+            label: fields.text({
+              label: 'Nama Tombol (misal Shopee Official Store)',
+              validation: { isRequired: true },
+            }),
+            sublabel: fields.text({
+              label: 'Keterangan Singkat di Bawah Nama Tombol',
+            }),
+            platform: fields.select({
+              label: 'Ikon / Platform',
+              options: [
+                { label: 'WhatsApp', value: 'whatsapp' },
+                { label: 'Shopee', value: 'shopee' },
+                { label: 'Tokopedia', value: 'tokopedia' },
+                { label: 'TikTok', value: 'tiktok' },
+                { label: 'Facebook', value: 'facebook' },
+                { label: 'Google Maps', value: 'maps' },
+                { label: 'Lynk (Lynk.id)', value: 'lynk' },
+                { label: 'Instagram', value: 'instagram' },
+                { label: 'Website / Katalog', value: 'website' },
+                { label: 'Lainnya (Link Umum)', value: 'custom' },
+              ],
+              defaultValue: 'custom',
+            }),
+            url: fields.url({
+              label: 'Alamat URL Tujuan (https://...)',
+              validation: { isRequired: true },
+            }),
+            highlight: fields.checkbox({
+              label: 'Jadikan Tombol Utama (Warna Hijau Tua Menonjol)',
+              defaultValue: false,
+            }),
+            active: fields.checkbox({
+              label: 'Tampilkan Tombol Ini',
+              defaultValue: true,
+            }),
+          }),
+          {
+            label: 'Daftar Tombol di makbunga.com/link',
+            itemLabel: (props) =>
+              `${props.fields.label.value || 'Tombol'} (${props.fields.platform.value})`,
           }
         ),
       },

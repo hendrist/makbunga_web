@@ -1,0 +1,477 @@
+---
+import '../styles/global.css';
+import { getLinkPage, getSiteSettings } from '../lib/cms';
+
+const [site, linkPage] = await Promise.all([getSiteSettings(), getLinkPage()]);
+
+const activeLinks = linkPage.links.filter((item) => item.active !== false);
+const avatar = linkPage.avatarImage || site.logoDarkBg || site.logo;
+const pageTitle = `${linkPage.title} — Official Links`;
+const pageDesc = linkPage.bio || site.seoDescriptionId;
+const canonicalUrl = 'https://makbunga.com/link';
+const metaImage = 'https://makbunga.com/images/uploads/home/hero-sulawesi-coffee.jpg';
+const year = new Date().getFullYear();
+
+const platformStyles: Record<string, { bg: string; color: string }> = {
+  whatsapp: { bg: '#22593B', color: '#F6F2EA' },
+  shopee: { bg: '#C64E29', color: '#FFF7F3' },
+  tokopedia: { bg: '#2F6B3E', color: '#F4FBF5' },
+  tiktok: { bg: '#231F1D', color: '#F6F2EA' },
+  facebook: { bg: '#29487D', color: '#F5F8FD' },
+  maps: { bg: '#7C4D2B', color: '#FBF7F0' },
+  lynk: { bg: '#4E3726', color: '#F6EFE4' },
+  instagram: { bg: '#8C3F4D', color: '#FDF6F7' },
+  website: { bg: '#1D3528', color: '#F6F2EA' },
+  custom: { bg: '#3B2417', color: '#F6F2EA' },
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brandName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={metaImage} />
+
+    {
+      site.favicon ? (
+        <>
+          <link rel="icon" href={site.favicon} />
+          <link rel="apple-touch-icon" href={site.favicon} />
+        </>
+      ) : (
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%231D3528'/%3E%3Cpath d='M14 29C14 20.5 20.5 14 29.5 13.5C29 22.5 23 29 14 29Z' fill='%23F6F2EA'/%3E%3Cellipse cx='27.5' cy='27.5' rx='4.8' ry='3.6' transform='rotate(-35 27.5 27.5)' fill='%23B58458'/%3E%3C/svg%3E"
+        />
+      )
+    }
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .link-page {
+        min-height: 100vh;
+        background-color: var(--bg-forest-deep);
+        background-image: radial-gradient(
+            circle at 18% 8%,
+            rgba(181, 132, 88, 0.24),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 86% 24%,
+            rgba(60, 107, 80, 0.34),
+            transparent 46%
+          ),
+          linear-gradient(180deg, #162b20 0%, #1d3528 48%, #261b14 100%);
+        color: var(--text-on-dark);
+        padding: clamp(2rem, 5vw, 3.5rem) 1.15rem 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .link-shell {
+        width: 100%;
+        max-width: 540px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .link-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-caramel);
+      }
+
+      .link-topbar a {
+        color: var(--text-on-dark-muted);
+        border: 1px solid rgba(245, 240, 229, 0.22);
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        transition: all 0.22s var(--ease);
+      }
+
+      .link-topbar a:hover {
+        color: #fff;
+        border-color: var(--accent-caramel);
+        background: rgba(245, 240, 229, 0.08);
+      }
+
+      .link-hero {
+        text-align: center;
+        padding: 1.85rem 1.5rem 1.5rem;
+        background: rgba(252, 250, 245, 0.06);
+        border: 1px solid rgba(245, 240, 229, 0.14);
+        border-radius: var(--radius-lg);
+        backdrop-filter: blur(10px);
+      }
+
+      .link-avatar {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 1.1rem;
+        border-radius: 22px;
+        background: var(--bg-cream);
+        border: 2px solid rgba(181, 132, 88, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0.45rem;
+        box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+      }
+
+      .link-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .link-hero h1 {
+        font-size: clamp(1.85rem, 5vw, 2.35rem);
+        color: var(--text-on-dark);
+        margin-bottom: 0.35rem;
+        line-height: 1.12;
+      }
+
+      .link-hero__sub {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--accent-caramel);
+        margin-bottom: 0.85rem;
+      }
+
+      .link-hero__bio {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: var(--text-on-dark-muted);
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
+      .link-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .link-btn {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.15rem;
+        border-radius: 14px;
+        background: var(--bg-card);
+        color: var(--text-ink);
+        border: 1px solid rgba(220, 211, 194, 0.9);
+        box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.45);
+        transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease),
+          border-color 0.24s var(--ease), background-color 0.24s var(--ease);
+      }
+
+      .link-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.6);
+        border-color: var(--accent-caramel);
+      }
+
+      .link-btn--highlight {
+        background: linear-gradient(135deg, #284c38 0%, #1d3929 100%);
+        color: #f6f2ea;
+        border-color: rgba(181, 132, 88, 0.55);
+      }
+
+      .link-btn--highlight:hover {
+        background: linear-gradient(135deg, #2f5a42 0%, #224431 100%);
+        border-color: #d3a172;
+      }
+
+      .link-btn__icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .link-btn--highlight .link-btn__icon {
+        background: rgba(246, 242, 234, 0.16) !important;
+        color: #f6f2ea !important;
+        border: 1px solid rgba(246, 242, 234, 0.22);
+      }
+
+      .link-btn__copy {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .link-btn__label {
+        font-weight: 700;
+        font-size: 0.98rem;
+        line-height: 1.25;
+        color: inherit;
+      }
+
+      .link-btn__sub {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        margin-top: 0.18rem;
+        color: var(--text-muted);
+      }
+
+      .link-btn--highlight .link-btn__sub {
+        color: var(--text-on-dark-muted);
+      }
+
+      .link-btn__arrow {
+        flex-shrink: 0;
+        color: var(--accent-brown);
+        transition: transform 0.24s var(--ease);
+      }
+
+      .link-btn--highlight .link-btn__arrow {
+        color: var(--accent-caramel);
+      }
+
+      .link-btn:hover .link-btn__arrow {
+        transform: translateX(4px);
+      }
+
+      .link-footer {
+        margin-top: 0.75rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.8rem;
+        color: rgba(197, 209, 198, 0.78);
+      }
+
+      .link-footer__nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.25rem;
+      }
+
+      .link-footer__nav a {
+        color: var(--text-on-dark-muted);
+        border-bottom: 1px solid rgba(181, 132, 88, 0.35);
+        padding-bottom: 1px;
+        transition: color 0.2s var(--ease);
+      }
+
+      .link-footer__nav a:hover {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="link-page">
+      <div class="link-shell">
+        <div class="link-topbar">
+          <span>makbunga.com/link</span>
+          <a href="/">Website Utama &rarr;</a>
+        </div>
+
+        <header class="link-hero">
+          <div class="link-avatar">
+            {
+              avatar ? (
+                <img src={avatar} alt={linkPage.title} />
+              ) : (
+                <svg
+                  width="54"
+                  height="54"
+                  viewBox="0 0 44 44"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="1.5"
+                    y="1.5"
+                    width="41"
+                    height="41"
+                    rx="10"
+                    fill="#1D3528"
+                    stroke="#7C4D2B"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M14 29C14 20.5 20.5 14 29.5 13.5C29 22.5 23 29 14 29Z"
+                    fill="#F6F2EA"
+                    fill-opacity="0.94"
+                  />
+                  <path
+                    d="M14.5 28.5C19 24 23.5 19.5 29 14"
+                    stroke="#1D3528"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="27.5"
+                    cy="27.5"
+                    rx="4.8"
+                    ry="3.6"
+                    transform="rotate(-35 27.5 27.5)"
+                    fill="#B58458"
+                  />
+                  <path
+                    d="M24.8 29.3C26.5 28.2 28.3 26.8 30.1 25.6"
+                    stroke="#1D3528"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              )
+            }
+          </div>
+
+          <h1>{linkPage.title}</h1>
+          <div class="link-hero__sub">{linkPage.subtitle}</div>
+          {linkPage.bio && <p class="link-hero__bio">{linkPage.bio}</p>}
+        </header>
+
+        <main class="link-list" aria-label="Official Links">
+          {
+            activeLinks.map((item) => {
+              const pStyle = platformStyles[item.platform] || platformStyles.custom;
+              const isExternal =
+                item.url.startsWith('http://') || item.url.startsWith('https://');
+              return (
+                <a
+                  href={item.url}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class:list={['link-btn', item.highlight && 'link-btn--highlight']}
+                >
+                  <span
+                    class="link-btn__icon"
+                    style={`background: ${pStyle.bg}; color: ${pStyle.color};`}
+                    aria-hidden="true"
+                  >
+                    {item.platform === 'whatsapp' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                    )}
+                    {item.platform === 'shopee' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 7h12l1 13H5L6 7z" />
+                        <path d="M9 7a3 3 0 0 1 6 0" />
+                        <path d="M14.2 11.5c-.4-.6-1.2-1-2.2-1-1.3 0-2.2.7-2.2 1.6 0 1 .9 1.4 2.2 1.7 1.3.3 2.3.7 2.3 1.8 0 1.1-1 1.9-2.5 1.9-1.1 0-2-.4-2.5-1.1" />
+                      </svg>
+                    )}
+                    {item.platform === 'tokopedia' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 9l1.5-4h13L20 9v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z" />
+                        <path d="M9 5a3 3 0 0 1 6 0" />
+                        <circle cx="9.5" cy="13.5" r="1.5" />
+                        <circle cx="14.5" cy="13.5" r="1.5" />
+                        <path d="M10.5 17c.8.6 2.2.6 3 0" />
+                      </svg>
+                    )}
+                    {item.platform === 'tiktok' && (
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                      </svg>
+                    )}
+                    {item.platform === 'facebook' && (
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                      </svg>
+                    )}
+                    {item.platform === 'maps' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    )}
+                    {item.platform === 'lynk' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                      </svg>
+                    )}
+                    {item.platform === 'instagram' && (
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+                      </svg>
+                    )}
+                    {item.platform === 'website' && (
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                      </svg>
+                    )}
+                    {item.platform === 'custom' && (
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    )}
+                  </span>
+
+                  <span class="link-btn__copy">
+                    <span class="link-btn__label">{item.label}</span>
+                    {item.sublabel && <span class="link-btn__sub">{item.sublabel}</span>}
+                  </span>
+
+                  <span class="link-btn__arrow" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
+              );
+            })
+          }
+        </main>
+
+        <footer class="link-footer">
+          <div class="link-footer__nav">
+            <a href="/">Beranda</a>
+            <a href="/produk">Katalog Kopi</a>
+            <a href="/tentang">Tentang & Lab</a>
+            <a href="/kontak">Kontak</a>
+          </div>
+          <span>&copy; {year} {site.brandName} &middot; makbunga.com</span>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

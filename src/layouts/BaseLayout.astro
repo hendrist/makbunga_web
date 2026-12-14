@@ -62,12 +62,21 @@ const orgSchema = {
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Favicon SVG -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%231D3528'/%3E%3Cpath d='M14 29C14 20.5 20.5 14 29.5 13.5C29 22.5 23 29 14 29Z' fill='%23F6F2EA'/%3E%3Cellipse cx='27.5' cy='27.5' rx='4.8' ry='3.6' transform='rotate(-35 27.5 27.5)' fill='%23B58458'/%3E%3C/svg%3E"
-    />
+    <!-- Favicon / Icon Web -->
+    {
+      site.favicon ? (
+        <>
+          <link rel="icon" href={site.favicon} />
+          <link rel="apple-touch-icon" href={site.favicon} />
+        </>
+      ) : (
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%231D3528'/%3E%3Cpath d='M14 29C14 20.5 20.5 14 29.5 13.5C29 22.5 23 29 14 29Z' fill='%23F6F2EA'/%3E%3Cellipse cx='27.5' cy='27.5' rx='4.8' ry='3.6' transform='rotate(-35 27.5 27.5)' fill='%23B58458'/%3E%3C/svg%3E"
+        />
+      )
+    }
 
     <!-- Editorial Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,0 +1,71 @@
+{
+  "title": "Makbunga Coffeelab Indonesia",
+  "subtitle": "Sulawesi Specialty Coffee • Green Bean & Roasted Bean",
+  "bio": "Kopi spesialti dataran tinggi Sulawesi (Toraja, Enrekang, Mamasa). Pesan produk resmi, hubungi tim Coffeelab, atau kunjungi toko & kanal kami di bawah ini.",
+  "links": [
+    {
+      "label": "WhatsApp Official",
+      "sublabel": "Konsultasi, Sampel & Pemesanan (+62 853-9999-9027)",
+      "platform": "whatsapp",
+      "url": "https://wa.me/6285399999027?text=Halo%20Makbunga%20Coffeelab%20Indonesia%2C%20saya%20ingin%20bertanya%20tentang%20produk%20kopi%20Sulawesi.",
+      "highlight": true,
+      "active": true
+    },
+    {
+      "label": "Shopee Official Store",
+      "sublabel": "Belanja Roasted Bean & Green Bean di Shopee",
+      "platform": "shopee",
+      "url": "https://shopee.co.id/",
+      "highlight": false,
+      "active": true
+    },
+    {
+      "label": "Tokopedia Official Store",
+      "sublabel": "Belanja Roasted Bean & Green Bean di Tokopedia",
+      "platform": "tokopedia",
+      "url": "https://www.tokopedia.com/",
+      "highlight": false,
+      "active": true
+    },
+    {
+      "label": "TikTok",
+      "sublabel": "Ikuti cerita kebun, roasting & seduh kopi Sulawesi",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/",
+      "highlight": false,
+      "active": true
+    },
+    {
+      "label": "Facebook",
+      "sublabel": "Halaman resmi Makbunga Coffeelab Indonesia",
+      "platform": "facebook",
+      "url": "https://www.facebook.com/",
+      "highlight": false,
+      "active": true
+    },
+    {
+      "label": "Google Maps",
+      "sublabel": "Petunjuk arah menuju Makbunga Coffeelab & Roastery",
+      "platform": "maps",
+      "url": "https://maps.google.com/",
+      "highlight": false,
+      "active": true
+    },
+    {
+      "label": "Lynk",
+      "sublabel": "Katalog cepat, pricelist & tautan pilihan di Lynk.id",
+      "platform": "lynk",
+      "url": "https://lynk.id/",
+      "highlight": false,
+      "active": true
+    },
+    {
+      "label": "Website & Katalog Lengkap",
+      "sublabel": "Jelajahi profil perusahaan & lot kopi di makbunga.com",
+      "platform": "website",
+      "url": "https://makbunga.com/produk",
+      "highlight": false,
+      "active": true
+    }
+  ]
+}

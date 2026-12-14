@@ -33,6 +33,14 @@ export async function getAboutPage() {
   return data;
 }
 
+export async function getLinkPage() {
+  const data = await reader.singletons.linkPage.read();
+  if (!data) {
+    throw new Error('Link page content is missing at src/content/pages/link.json');
+  }
+  return data;
+}
+
 export async function getAllProducts() {
   const entries = await reader.collections.products.all();
   return entries.map((item) => ({
