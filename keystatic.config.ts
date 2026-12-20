@@ -208,62 +208,99 @@ export default config({
     }),
 
     aboutPage: singleton({
-      label: 'Halaman Tentang & Coffeelab',
+      label: 'Halaman Tentang',
       path: 'src/content/pages/about',
       format: { data: 'json' },
       schema: {
+        heroEyebrowId: fields.text({ label: 'Label Atas Hero (ID)' }),
+        heroEyebrowEn: fields.text({ label: 'Hero Eyebrow (EN)' }),
         heroTitleId: fields.text({ label: 'Judul Halaman (ID)' }),
         heroTitleEn: fields.text({ label: 'Page Title (EN)' }),
-        heroLeadId: fields.text({ label: 'Paragraf Pembuka (ID)', multiline: true }),
-        heroLeadEn: fields.text({ label: 'Opening Lead (EN)', multiline: true }),
+        heroLeadId: fields.text({ label: 'Paragraf Pembuka 1 (ID)', multiline: true }),
+        heroLeadEn: fields.text({ label: 'Opening Paragraph 1 (EN)', multiline: true }),
+        heroWelcomeId: fields.text({ label: 'Paragraf Sambutan (ID)', multiline: true }),
+        heroWelcomeEn: fields.text({ label: 'Welcome Paragraph (EN)', multiline: true }),
         mainImage: fields.image({
-          label: 'Foto Utama Tentang Kami (Coffeelab)',
+          label: 'Foto Utama Tentang Kami',
           directory: 'public/images/uploads/about',
           publicPath: '/images/uploads/about/',
         }),
         originImage: fields.image({
-          label: 'Foto Kebun & Proses Pasca Panen',
+          label: 'Foto Pendukung Ekosistem / Prosesor',
           directory: 'public/images/uploads/about',
           publicPath: '/images/uploads/about/',
         }),
-        storyHeadingId: fields.text({ label: 'Judul Kisah Kami (ID)' }),
-        storyHeadingEn: fields.text({ label: 'Our Story Heading (EN)' }),
-        storyContentId: fields.mdx.inline({
-          label: 'Isi Kisah Makbunga Coffeelab (ID)',
-          options: richTextOptions,
-        }),
-        storyContentEn: fields.mdx.inline({
-          label: 'Makbunga Coffeelab Story (EN)',
-          options: richTextOptions,
-        }),
+        journeyHeadingId: fields.text({ label: 'Judul Perjalanan Kami (ID)' }),
+        journeyHeadingEn: fields.text({ label: 'Our Journey Heading (EN)' }),
+        milestones: fields.array(
+          fields.object({
+            badge: fields.text({ label: 'Label Tahap / Tahun (misal 2017 • The Roots)' }),
+            titleId: fields.text({ label: 'Judul Tahap (ID)' }),
+            titleEn: fields.text({ label: 'Milestone Title (EN)' }),
+            bodyId: fields.text({ label: 'Cerita Tahap (ID)', multiline: true }),
+            bodyEn: fields.text({ label: 'Milestone Story (EN)', multiline: true }),
+            highlightsId: fields.array(fields.text({ label: 'Poin (ID)' }), {
+              label: 'Daftar Poin Tambahan (ID, opsional)',
+              itemLabel: (props) => props.value || 'Poin',
+            }),
+            highlightsEn: fields.array(fields.text({ label: 'Bullet (EN)' }), {
+              label: 'Extra Bullets (EN, optional)',
+              itemLabel: (props) => props.value || 'Bullet',
+            }),
+          }),
+          {
+            label: 'Perjalanan Kami (Dari Akar, Bunga, hingga Benih)',
+            itemLabel: (props) => props.fields.titleId.value || 'Tahap',
+          }
+        ),
         visionId: fields.text({ label: 'Visi (ID)', multiline: true }),
         visionEn: fields.text({ label: 'Vision (EN)', multiline: true }),
         missionId: fields.text({ label: 'Misi (ID)', multiline: true }),
         missionEn: fields.text({ label: 'Mission (EN)', multiline: true }),
-        regions: fields.array(
+        coreValues: fields.array(
           fields.object({
-            name: fields.text({ label: 'Nama Wilayah Origin (misal Tana Toraja)' }),
-            altitude: fields.text({ label: 'Ketinggian (misal 1.500–1.900 mdpl)' }),
-            profileId: fields.text({ label: 'Karakter Rasa (ID)', multiline: true }),
-            profileEn: fields.text({ label: 'Cup Profile (EN)', multiline: true }),
+            title: fields.text({ label: 'Nama Nilai (misal Science-Based)' }),
+            descId: fields.text({ label: 'Deskripsi (ID)', multiline: true }),
+            descEn: fields.text({ label: 'Description (EN)', multiline: true }),
           }),
           {
-            label: 'Peta Wilayah Origin Sulawesi',
-            itemLabel: (props) => props.fields.name.value || 'Origin',
+            label: 'Nilai Inti (Core Values)',
+            itemLabel: (props) => props.fields.title.value || 'Nilai',
           }
         ),
-        labStandards: fields.array(
+        businessPillars: fields.array(
           fields.object({
-            metric: fields.text({ label: 'Parameter Lab (misal Moisture Content)' }),
-            spec: fields.text({ label: 'Standar (misal 10.5% – 11.8%)' }),
-            noteId: fields.text({ label: 'Penjelasan (ID)' }),
-            noteEn: fields.text({ label: 'Note (EN)' }),
+            code: fields.text({ label: 'Nomor (01, 02, 03)' }),
+            title: fields.text({ label: 'Nama Pilar Bisnis' }),
+            descId: fields.text({ label: 'Deskripsi (ID)', multiline: true }),
+            descEn: fields.text({ label: 'Description (EN)', multiline: true }),
           }),
           {
-            label: 'Standar Quality Control Coffeelab',
-            itemLabel: (props) => props.fields.metric.value || 'Standar',
+            label: 'Pilar Bisnis Kami',
+            itemLabel: (props) => props.fields.title.value || 'Pilar',
           }
         ),
+        partnersHeadingId: fields.text({ label: 'Judul Mitra Kolaborasi (ID)' }),
+        partnersHeadingEn: fields.text({ label: 'Collaboration Partners Heading (EN)' }),
+        partnersIntroId: fields.text({ label: 'Paragraf Mitra Kolaborasi (ID)', multiline: true }),
+        partnersIntroEn: fields.text({ label: 'Collaboration Partners Intro (EN)', multiline: true }),
+        partners: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Nama / Akun Mitra' }),
+            url: fields.text({ label: 'URL Opsional (kosongkan jika tidak ada)' }),
+          }),
+          {
+            label: 'Daftar Mitra Bisnis Kolaborasi',
+            itemLabel: (props) => props.fields.name.value || 'Mitra',
+          }
+        ),
+        connectHeadingId: fields.text({ label: 'Judul Temukan & Terhubung (ID)' }),
+        connectHeadingEn: fields.text({ label: 'Find & Connect Heading (EN)' }),
+        connectAddress: fields.text({ label: 'Alamat Lengkap', multiline: true }),
+        connectWhatsappDisplay: fields.text({ label: 'Tampilan Nomor WhatsApp' }),
+        connectWhatsappNumber: fields.text({ label: 'Nomor WhatsApp (628...)' }),
+        connectInstagramHandle: fields.text({ label: 'Handle Instagram (misal @makbunga_prosesor_kopi)' }),
+        connectInstagramUrl: fields.text({ label: 'URL Instagram' }),
       },
     }),
 

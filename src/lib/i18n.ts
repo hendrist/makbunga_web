@@ -30,13 +30,13 @@ export const GALLERY_CATEGORY_LABELS: Record<string, { id: string; en: string }>
 export const UI = {
   id: {
     nav: {
-      home: 'Beranda',
-      about: 'Tentang & Lab',
-      products: 'Katalog Kopi',
+      home: 'Home',
+      about: 'Tentang',
+      products: 'Katalog',
       journal: 'Jurnal',
       gallery: 'Galeri',
       contact: 'Kontak',
-      inquire: 'Minta Sampel',
+      inquire: 'Hubungi Kami',
     },
     routes: {
       home: '/',
@@ -115,12 +115,12 @@ export const UI = {
   en: {
     nav: {
       home: 'Home',
-      about: 'About & Lab',
-      products: 'Coffee Catalog',
+      about: 'About',
+      products: 'Catalog',
       journal: 'Journal',
       gallery: 'Gallery',
       contact: 'Contact',
-      inquire: 'Request Sample',
+      inquire: 'Contact Us',
     },
     routes: {
       home: '/en',

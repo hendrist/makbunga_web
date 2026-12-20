@@ -4,15 +4,10 @@ import ProductCard from '../ProductCard.astro';
 import {
   getHomePage,
   getAllProducts,
-  getAllJournalPosts,
+  getAllGalleryItems,
   getSiteSettings,
 } from '../../lib/cms';
-import {
-  UI,
-  JOURNAL_CATEGORY_LABELS,
-  formatDate,
-  type Lang,
-} from '../../lib/i18n';
+import { UI, type Lang } from '../../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -21,19 +16,19 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 
-const [home, products, posts, site] = await Promise.all([
+const [home, products, galleryItems, site] = await Promise.all([
   getHomePage(),
   getAllProducts(),
-  getAllJournalPosts(),
+  getAllGalleryItems(),
   getSiteSettings(),
 ]);
 
 const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
-const latestPosts = posts.slice(0, 3);
+const previewGallery = galleryItems.slice(0, 3);
 const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
   lang === 'id'
-    ? 'Halo Makbunga Coffeelab Indonesia, saya ingin menanyakan katalog & sampel kopi Sulawesi.'
-    : 'Hello Makbunga Coffeelab Indonesia, I would like to inquire about your Sulawesi coffee catalog and samples.'
+    ? 'Halo MakBunga Coffeelab Indonesia, saya ingin menanyakan katalog & sampel kopi Sulawesi.'
+    : 'Hello MakBunga Coffeelab Indonesia, I would like to inquire about your Sulawesi coffee catalog and samples.'
 )}`;
 ---
 
@@ -55,8 +50,8 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompo
           <a href={t.routes.products} class="btn btn--primary">
             {t.common.exploreCatalog}
           </a>
-          <a href={t.routes.contact} class="btn btn--outline">
-            {t.common.requestSample}
+          <a href={t.routes.about} class="btn btn--outline">
+            {lang === 'id' ? 'Tentang MakBunga' : 'About MakBunga'}
           </a>
         </div>
       </div>
@@ -82,7 +77,7 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompo
   </section>
 
   <!-- Stats Strip -->
-  <section class="stats-strip" aria-label="Makbunga Metrics">
+  <section class="stats-strip" aria-label="MakBunga Metrics">
     <div class="container stats-strip__grid">
       {
         home.stats.map((stat) => (
@@ -129,7 +124,7 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompo
           {lang === 'id' ? home.storyBodyId : home.storyBodyEn}
         </p>
         <a href={t.routes.about} class="btn btn--brown">
-          {lang === 'id' ? 'Pelajari Cerita & Origin Kami' : 'Discover Our Story & Origins'}
+          {lang === 'id' ? 'Baca Cerita MakBunga' : 'Read MakBunga’s Story'}
         </a>
       </div>
 
@@ -184,49 +179,44 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompo
     </div>
   </section>
 
-  <!-- Journal Preview -->
+  <!-- Gallery Preview (aligned with 4-page structure: Home, Tentang, Katalog, Galeri) -->
   <section class="section section--sand">
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="eyebrow">{t.common.journalEyebrow}</span>
-          <h2>{t.common.journalTitle}</h2>
+          <span class="eyebrow">
+            {lang === 'id' ? 'Dokumentasi Visual' : 'Visual Archive'}
+          </span>
+          <h2>
+            {lang === 'id' ? 'Galeri Kebun, Lab & Roastery' : 'Farms, Lab & Roastery Gallery'}
+          </h2>
         </div>
-        <a href={t.routes.journal} class="link-arrow">
-          {t.common.viewAllJournal} <span aria-hidden="true">&rarr;</span>
+        <a href={t.routes.gallery} class="link-arrow">
+          {t.common.viewGallery} <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
 
-      <div class="journal-grid">
+      <div class="gallery-grid">
         {
-          latestPosts.map((post) => (
-            <article class="journal-card reveal">
-              <a href={`${t.routes.journal}/${post.slug}`} class="journal-card__media">
+          previewGallery.map((item) => (
+            <a href={t.routes.gallery} class="gallery-card reveal">
+              <div class="gallery-card__img-wrap">
                 <img
-                  src={post.coverImage || '/images/coffee-cupping-lab.jpg'}
-                  alt={lang === 'id' ? post.titleId : post.titleEn}
+                  src={item.image || '/images/hero-sulawesi-coffee.jpg'}
+                  alt={lang === 'id' ? item.titleId : item.titleEn}
                   loading="lazy"
                 />
-              </a>
-              <div class="journal-card__body">
-                <div class="journal-card__meta">
-                  <span>{JOURNAL_CATEGORY_LABELS[post.category]?.[lang] || post.category}</span>
-                  <span>&middot;</span>
-                  <span>{formatDate(post.publishedDate, lang)}</span>
-                </div>
-                <h3 class="journal-card__title">
-                  <a href={`${t.routes.journal}/${post.slug}`}>
-                    {lang === 'id' ? post.titleId : post.titleEn}
-                  </a>
-                </h3>
-                <p class="journal-card__excerpt">
-                  {lang === 'id' ? post.excerptId : post.excerptEn}
-                </p>
-                <a href={`${t.routes.journal}/${post.slug}`} class="link-arrow">
-                  {t.common.readMore} <span aria-hidden="true">&rarr;</span>
-                </a>
               </div>
-            </article>
+              <div class="gallery-card__caption">
+                <div class="gallery-card__loc">{item.location}</div>
+                <div class="gallery-card__title">
+                  {lang === 'id' ? item.titleId : item.titleEn}
+                </div>
+                <div class="gallery-card__desc">
+                  {lang === 'id' ? item.captionId : item.captionEn}
+                </div>
+              </div>
+            </a>
           ))
         }
       </div>
@@ -239,17 +229,17 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURICompo
       <div class="cta-band reveal">
         <div class="cta-band__copy">
           <span class="eyebrow eyebrow--light">
-            {lang === 'id' ? 'Kemitraan Roastery & Ekspor' : 'Roastery & Export Partnerships'}
+            {lang === 'id' ? 'Kemitraan & Kunjungan' : 'Partnerships & Visits'}
           </span>
           <h2>{lang === 'id' ? home.ctaTitleId : home.ctaTitleEn}</h2>
           <p>{lang === 'id' ? home.ctaBodyId : home.ctaBodyEn}</p>
         </div>
         <div class="cta-band__actions">
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn--light">
-            WhatsApp Coffeelab
+            WhatsApp MakBunga
           </a>
-          <a href={t.routes.contact} class="btn btn--ghost-light">
-            {t.common.requestQuoteForm}
+          <a href="/link" class="btn btn--ghost-light">
+            {lang === 'id' ? 'Semua Link Resmi' : 'All Official Links'}
           </a>
         </div>
       </div>

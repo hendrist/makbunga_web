@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAboutPage, renderMarkdown } from '../../lib/cms';
+import { getAboutPage } from '../../lib/cms';
 import { UI, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -10,93 +10,132 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 const about = await getAboutPage();
-const storyHtml = renderMarkdown(lang === 'id' ? about.storyContentId : about.storyContentEn);
+
+const waHref = `https://wa.me/${about.connectWhatsappNumber}?text=${encodeURIComponent(
+  lang === 'id'
+    ? 'Halo MakBunga, saya ingin terhubung dan bertanya lebih lanjut mengenai kopi, bibit, atau Roemah MakBunga.'
+    : 'Hello MakBunga, I would like to connect and learn more about your coffee, nursery, or Roemah MakBunga.'
+)}`;
 ---
 
 <BaseLayout
   lang={lang}
-  title={lang === 'id' ? 'Tentang & Coffeelab' : 'About & Coffeelab'}
+  title={lang === 'id' ? 'Tentang MakBunga' : 'About MakBunga'}
   description={lang === 'id' ? about.heroLeadId : about.heroLeadEn}
 >
+  <!-- Hero / Pembuka -->
   <section class="page-hero">
-    <div class="container page-hero__inner">
+    <div class="container page-hero__inner" style="max-width: 860px;">
       <span class="eyebrow">
-        {lang === 'id' ? 'Profil Perusahaan & Laboratorium' : 'Company Profile & Coffee Lab'}
+        {lang === 'id' ? about.heroEyebrowId : about.heroEyebrowEn}
       </span>
       <h1>{lang === 'id' ? about.heroTitleId : about.heroTitleEn}</h1>
-      <p class="lead">{lang === 'id' ? about.heroLeadId : about.heroLeadEn}</p>
+      <p class="lead" style="margin-bottom: 1.5rem;">
+        {lang === 'id' ? about.heroLeadId : about.heroLeadEn}
+      </p>
+      <div class="about-welcome">
+        {lang === 'id' ? about.heroWelcomeId : about.heroWelcomeEn}
+      </div>
     </div>
   </section>
 
-  <!-- Main Story & Photo -->
+  <!-- Perjalanan Kami: Dari Akar, Bunga, hingga Benih -->
   <section class="section">
-    <div class="container split-grid" style="align-items: start;">
-      <div class="reveal">
-        <span class="eyebrow">{lang === 'id' ? 'Kisah Makbunga' : 'Our Story'}</span>
-        <h2>{lang === 'id' ? about.storyHeadingId : about.storyHeadingEn}</h2>
-        <div class="prose" set:html={storyHtml} />
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__copy" style="max-width: 760px;">
+          <span class="eyebrow">
+            {lang === 'id' ? 'Jejak & Ekosistem' : 'Roots, Flower & Seed'}
+          </span>
+          <h2>{lang === 'id' ? about.journeyHeadingId : about.journeyHeadingEn}</h2>
+        </div>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <div class="editorial-image reveal">
-          <img
-            src={about.mainImage || '/images/uploads/about/coffee-cupping-lab.jpg'}
-            alt="Makbunga Coffeelab"
-          />
+      <div class="split-grid" style="align-items: start;">
+        <div class="timeline">
+          {
+            about.milestones.map((item) => {
+              const bullets = lang === 'id' ? item.highlightsId : item.highlightsEn;
+              return (
+                <article class="timeline-item reveal">
+                  <div class="timeline-item__badge">{item.badge}</div>
+                  <h3>{lang === 'id' ? item.titleId : item.titleEn}</h3>
+                  <p>{lang === 'id' ? item.bodyId : item.bodyEn}</p>
+                  {bullets && bullets.length > 0 && (
+                    <ul class="timeline-item__list">
+                      {bullets.map((point) => (
+                        <li>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              );
+            })
+          }
         </div>
-        <div class="editorial-image reveal">
-          <img
-            src={about.originImage || '/images/uploads/about/sulawesi-origin-harvest.jpg'}
-            alt="Sulawesi Coffee Harvest"
-          />
+
+        <div class="about-media-stack">
+          <div class="editorial-image reveal">
+            <img
+              src={about.mainImage || '/images/uploads/about/coffee-cupping-lab.jpg'}
+              alt="MakBunga Coffeelab & Garden Cafe"
+            />
+          </div>
+          <div class="editorial-image reveal">
+            <img
+              src={about.originImage || '/images/uploads/about/sulawesi-origin-harvest.jpg'}
+              alt="MakBunga Prosesor Kopi Sulawesi"
+            />
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Vision & Mission -->
+  <!-- Visi & Misi -->
   <section class="section section--sand">
     <div class="container">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <div class="section-header__copy">
+          <span class="eyebrow">
+            {lang === 'id' ? 'Arah & Tujuan' : 'Purpose & Direction'}
+          </span>
+          <h2>{lang === 'id' ? 'Visi & Misi' : 'Vision & Mission'}</h2>
+        </div>
+      </div>
+
       <div class="split-grid" style="align-items: stretch;">
         <div class="pillar-card reveal">
           <div class="pillar-card__code">{lang === 'id' ? 'VISI' : 'VISION'}</div>
-          <h3>{lang === 'id' ? 'Arah Jangka Panjang' : 'Long-Term Vision'}</h3>
+          <h3>{lang === 'id' ? 'Visi Kami' : 'Our Vision'}</h3>
           <p>{lang === 'id' ? about.visionId : about.visionEn}</p>
         </div>
         <div class="pillar-card reveal">
           <div class="pillar-card__code">{lang === 'id' ? 'MISI' : 'MISSION'}</div>
-          <h3>{lang === 'id' ? 'Komitmen Harian Kami' : 'Our Daily Mission'}</h3>
+          <h3>{lang === 'id' ? 'Misi Kami' : 'Our Mission'}</h3>
           <p>{lang === 'id' ? about.missionId : about.missionEn}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sulawesi Highland Regions -->
+  <!-- Nilai Inti (Core Values) -->
   <section class="section section--forest">
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="eyebrow eyebrow--light">
-            {lang === 'id' ? 'Peta Origin Sulawesi' : 'Sulawesi Origin Map'}
-          </span>
-          <h2>
-            {
-              lang === 'id'
-                ? 'Wilayah Dataran Tinggi Sumber Biji Kami'
-                : 'Highland Regions Behind Our Coffee'
-            }
-          </h2>
+          <span class="eyebrow eyebrow--light">Core Values</span>
+          <h2>{lang === 'id' ? 'Nilai Inti (Core Values)' : 'Core Values'}</h2>
         </div>
       </div>
 
       <div class="regions-grid">
         {
-          about.regions.map((region) => (
+          about.coreValues.map((val, idx) => (
             <div class="region-card reveal">
-              <div class="region-card__alt">{region.altitude}</div>
-              <h3>{region.name}</h3>
-              <p>{lang === 'id' ? region.profileId : region.profileEn}</p>
+              <div class="region-card__alt">0{idx + 1}</div>
+              <h3>{val.title}</h3>
+              <p>{lang === 'id' ? val.descId : val.descEn}</p>
             </div>
           ))
         }
@@ -104,39 +143,128 @@ const storyHtml = renderMarkdown(lang === 'id' ? about.storyContentId : about.st
     </div>
   </section>
 
-  <!-- Lab Quality Control Standards -->
+  <!-- Pilar Bisnis Kami -->
   <section class="section">
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
           <span class="eyebrow">
-            {lang === 'id' ? 'Standar Laboratorium' : 'Laboratory Standards'}
+            {lang === 'id' ? 'Ekosistem Agribisnis' : 'Agribusiness Ecosystem'}
           </span>
-          <h2>
-            {
-              lang === 'id'
-                ? 'Parameter Quality Control Makbunga Coffeelab'
-                : 'Makbunga Coffeelab Quality Control Parameters'
-            }
-          </h2>
+          <h2>{lang === 'id' ? 'Pilar Bisnis Kami' : 'Our Business Pillars'}</h2>
         </div>
         <a href={t.routes.products} class="btn btn--primary">
           {t.common.exploreCatalog}
         </a>
       </div>
 
-      <div class="qc-grid">
+      <div class="pillars-grid" style="margin-top: 0;">
         {
-          about.labStandards.map((item) => (
-            <div class="qc-card reveal">
-              <div class="qc-card__metric">{item.metric}</div>
-              <div class="qc-card__spec">{item.spec}</div>
-              <p style="font-size: 0.9rem; color: var(--text-muted);">
-                {lang === 'id' ? item.noteId : item.noteEn}
-              </p>
+          about.businessPillars.map((pillar) => (
+            <div class="pillar-card reveal">
+              <div class="pillar-card__code">{pillar.code}</div>
+              <h3>{pillar.title}</h3>
+              <p>{lang === 'id' ? pillar.descId : pillar.descEn}</p>
             </div>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <!-- Mitra Bisnis Kolaborasi -->
+  <section class="section section--sand">
+    <div class="container">
+      <div class="partners-box reveal">
+        <span class="eyebrow">
+          {lang === 'id' ? 'Kolaborasi Hulu ke Hilir' : 'Upstream to Downstream'}
+        </span>
+        <h2>{lang === 'id' ? about.partnersHeadingId : about.partnersHeadingEn}</h2>
+        <p class="lead" style="max-width: 780px; margin-bottom: 1.85rem;">
+          {lang === 'id' ? about.partnersIntroId : about.partnersIntroEn}
+        </p>
+
+        <div class="partners-list">
+          {
+            about.partners.map((partner) =>
+              partner.url ? (
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="partner-chip partner-chip--link"
+                >
+                  {partner.name}
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              ) : (
+                <span class="partner-chip">{partner.name}</span>
+              )
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Temukan & Terhubung Bersama Kami -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band about-connect reveal" style="display: block;">
+        <div style="margin-bottom: 2rem;">
+          <span class="eyebrow eyebrow--light">MakBunga Makassar</span>
+          <h2>{lang === 'id' ? about.connectHeadingId : about.connectHeadingEn}</h2>
+        </div>
+
+        <div class="about-connect-grid">
+          <div class="about-connect-item">
+            <div class="contact-info-item__label">
+              {lang === 'id' ? 'Alamat' : 'Address'}
+            </div>
+            <div class="contact-info-item__val">{about.connectAddress}</div>
+          </div>
+
+          <div class="about-connect-item">
+            <div class="contact-info-item__label">WhatsApp</div>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-info-item__val about-connect-link"
+            >
+              {about.connectWhatsappDisplay}
+            </a>
+          </div>
+
+          <div class="about-connect-item">
+            <div class="contact-info-item__label">Instagram</div>
+            <a
+              href={about.connectInstagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-info-item__val about-connect-link"
+            >
+              {about.connectInstagramHandle}
+            </a>
+          </div>
+        </div>
+
+        <div class="cta-band__actions" style="margin-top: 2rem;">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--light">
+            {lang === 'id' ? 'Chat WhatsApp' : 'Chat on WhatsApp'}
+          </a>
+          <a
+            href="https://maps.app.goo.gl/6PmnQu3Ah6ibbMQJA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost-light"
+          >
+            {lang === 'id' ? 'Buka Google Maps' : 'Open Google Maps'}
+          </a>
+          <a href="/link" class="btn btn--ghost-light">
+            {lang === 'id' ? 'Semua Link Resmi' : 'All Official Links'}
+          </a>
+        </div>
       </div>
     </div>
   </section>
