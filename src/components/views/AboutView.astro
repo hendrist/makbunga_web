@@ -77,14 +77,35 @@ const waHref = `https://wa.me/${about.connectWhatsappNumber}?text=${encodeURICom
         <div class="about-media-stack">
           <div class="editorial-image reveal">
             <img
-              src={about.mainImage || '/images/uploads/about/coffee-cupping-lab.jpg'}
-              alt="MakBunga Coffeelab & Garden Cafe"
+              src={about.mainImage || '/images/uploads/about/etalase-riset-makbunga.jpg'}
+              alt="Koleksi Riset Kopi Sulawesi MakBunga Prosesor"
             />
           </div>
+          {
+            about.certificateImage && (
+              <figure
+                class="reveal"
+                style="margin: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft);"
+              >
+                <img
+                  src={about.certificateImage}
+                  alt="Sertifikat Jawara Coffee Competition 2026 — Makbunga Prosesor Kopi"
+                  style="width: 100%; height: auto; display: block;"
+                />
+                <figcaption style="padding: 0.9rem 1.15rem; font-size: 0.84rem; color: var(--text-muted); border-top: 1px solid var(--border);">
+                  {
+                    lang === 'id'
+                      ? 'Sertifikat Partisipasi Green Bean Competition (Arabica Natural Classic) — Jawara Coffee Competition 2026 • Nuryahya Abdullah, Makbunga Prosesor Kopi.'
+                      : 'Green Bean Competition Certificate (Arabica Natural Classic) — Jawara Coffee Competition 2026 • Nuryahya Abdullah, Makbunga Prosesor Kopi.'
+                  }
+                </figcaption>
+              </figure>
+            )
+          }
           <div class="editorial-image reveal">
             <img
-              src={about.originImage || '/images/uploads/about/sulawesi-origin-harvest.jpg'}
-              alt="MakBunga Prosesor Kopi Sulawesi"
+              src={about.originImage || '/images/uploads/about/penjemuran-ceri-natural.jpg'}
+              alt="Penjemuran Ceri Merah Proses Natural MakBunga"
             />
           </div>
         </div>

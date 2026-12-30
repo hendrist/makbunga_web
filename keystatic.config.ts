@@ -230,6 +230,11 @@ export default config({
           directory: 'public/images/uploads/about',
           publicPath: '/images/uploads/about/',
         }),
+        certificateImage: fields.image({
+          label: 'Foto Sertifikat / Penghargaan Kopi (Opsional)',
+          directory: 'public/images/uploads/about',
+          publicPath: '/images/uploads/about/',
+        }),
         journeyHeadingId: fields.text({ label: 'Judul Perjalanan Kami (ID)' }),
         journeyHeadingEn: fields.text({ label: 'Our Journey Heading (EN)' }),
         milestones: fields.array(
