@@ -3,14 +3,14 @@
   "heroEyebrowEn": "Sulawesi Specialty Coffee Lab & Roastery",
   "heroTitleId": "Dari Lereng Hijau Sulawesi ke Cangkir Presisi",
   "heroTitleEn": "From Sulawesi's Verdant Highlands to Precision Cups",
-  "heroSubtitleId": "Makbunga Coffeelab Indonesia menghadirkan green bean dan roasted bean spesialti terpilih dari Tana Toraja, Enrekang, hingga Mamasa—dikurasi secara ilmiah dengan transparansi penuh bersama petani mitra.",
-  "heroSubtitleEn": "Makbunga Coffeelab Indonesia curates traceable specialty green beans and artisan roasted beans from Tana Toraja, Enrekang, and Mamasa—verified through disciplined coffee lab science and direct farmer partnerships.",
+  "heroSubtitleId": "Makbunga Coffeelab Indonesia menghadirkan green bean dan roasted bean Arabika spesialti terpilih dari Mamasa dan Sinjai Barat Ambi—dikurasi secara ilmiah dengan transparansi penuh bersama petani mitra.",
+  "heroSubtitleEn": "Makbunga Coffeelab Indonesia curates traceable specialty Arabica green beans and artisan roasted beans from Mamasa and Sinjai Barat Ambi—verified through disciplined coffee lab science and direct farmer partnerships.",
   "heroImage": "/images/uploads/home/hero-sulawesi-coffee.jpg",
   "stats": [
     {
-      "value": "1.450–1.900m",
-      "labelId": "Ketinggian Kebun Arabika Sulawesi",
-      "labelEn": "Sulawesi Arabica Growing Elevation"
+      "value": "1.450–1.800m",
+      "labelId": "Ketinggian Kebun Arabika Mamasa & Sinjai Barat",
+      "labelEn": "Mamasa & Sinjai Barat Arabica Elevation"
     },
     {
       "value": "85.5–88+",
@@ -30,10 +30,10 @@
   ],
   "storyEyebrowId": "Akar & Terroir Sulawesi",
   "storyEyebrowEn": "Sulawesi Roots & Terroir",
-  "storyTitleId": "Kekayaan Botani Pegunungan Sulawesi dalam Setiap Lot",
-  "storyTitleEn": "The Botanical Richness of Sulawesi's Highlands in Every Lot",
-  "storyBodyId": "Di bawah naungan kabut pegunungan Latimojong, Toraja, dan Mamasa, pohon kopi Arabika tumbuh perlahan di tanah vulkanik yang subur. Kami bekerja langsung di hulu—mendampingi petik merah selektif, fermentasi terkendali, hingga penjemuran di para-para bambu—untuk menjaga karakter alami rempah halus, gula aren, dan keasaman buah tropis yang menjadi ciri khas Sulawesi.",
-  "storyBodyEn": "Beneath the highland mists of Latimojong, Toraja, and Mamasa, Arabica trees mature slowly in mineral-rich volcanic soil. We work directly at origin—guiding selective red-cherry harvesting, controlled fermentation, and raised bamboo-bed drying—preserving Sulawesi's unmistakable signature of delicate spice, palm sweetness, and vibrant highland fruit.",
+  "storyTitleId": "Kekayaan Botani Mamasa & Sinjai Barat Ambi dalam Setiap Lot",
+  "storyTitleEn": "The Botanical Richness of Mamasa & Sinjai Barat Ambi in Every Lot",
+  "storyBodyId": "Di bawah naungan kabut pegunungan Mamasa (Sulawesi Barat) dan Sinjai Barat Ambi (Sulawesi Selatan), pohon kopi Arabika tumbuh perlahan di tanah vulkanik yang subur. Kami bekerja langsung di hulu—mendampingi petik merah selektif, fermentasi terkendali, hingga pengeringan natural, honey, washed, dan wine process—untuk menjaga karakter manis buah tropis, gula aren, dan rempah halus.",
+  "storyBodyEn": "Beneath the highland mists of Mamasa (West Sulawesi) and Sinjai Barat Ambi (South Sulawesi), Arabica trees mature slowly in mineral-rich volcanic soil. We work directly at origin—guiding selective red-cherry harvesting and controlled natural, honey, washed, and wine processing—preserving vibrant tropical fruit sweetness, palm sugar, and delicate highland spice.",
   "storyImage": "/images/uploads/home/penjemuran-ceri-natural.jpg",
   "labEyebrowId": "Coffeelab & Quality Control",
   "labEyebrowEn": "Coffeelab & Quality Control",

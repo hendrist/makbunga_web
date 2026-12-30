@@ -3,6 +3,7 @@ export type Lang = 'id' | 'en';
 export const PROCESS_LABELS: Record<string, { id: string; en: string }> = {
   washed: { id: 'Full Washed', en: 'Full Washed' },
   natural: { id: 'Natural', en: 'Natural' },
+  wine: { id: 'Wine Process', en: 'Wine Process' },
   honey: { id: 'Honey Process', en: 'Honey Process' },
   'wet-hulled': { id: 'Wet-Hulled (Giling Basah)', en: 'Wet-Hulled (Giling Basah)' },
   anaerobic: { id: 'Anaerobic Natural', en: 'Anaerobic Natural' },

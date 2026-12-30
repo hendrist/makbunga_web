@@ -397,7 +397,7 @@ export default config({
           },
           slug: {
             label: 'URL Slug',
-            description: 'Otomatis dibuat dari nama produk (misal: toraja-sapan-green-bean)',
+            description: 'Otomatis dibuat dari nama produk (misal: mamasa-sesenapadang-green-bean)',
           },
         }),
         category: fields.select({
@@ -418,11 +418,11 @@ export default config({
         }),
         origin: fields.text({
           label: 'Asal / Origin Sulawesi',
-          defaultValue: 'Tana Toraja, Sulawesi Selatan',
+          defaultValue: 'Sesenapadang, Mamasa, Sulawesi Barat',
         }),
         altitude: fields.text({
           label: 'Ketinggian (Altitude)',
-          defaultValue: '1.600 – 1.850 mdpl',
+          defaultValue: '1.500 – 1.800 mdpl',
         }),
         varietal: fields.text({
           label: 'Varietas',
@@ -433,11 +433,12 @@ export default config({
           options: [
             { label: 'Full Washed', value: 'washed' },
             { label: 'Natural', value: 'natural' },
+            { label: 'Wine Process', value: 'wine' },
             { label: 'Honey', value: 'honey' },
             { label: 'Wet-Hulled (Giling Basah)', value: 'wet-hulled' },
             { label: 'Anaerobic Natural', value: 'anaerobic' },
           ],
-          defaultValue: 'washed',
+          defaultValue: 'natural',
         }),
         cuppingScore: fields.text({
           label: 'Skor Cupping SCA',
